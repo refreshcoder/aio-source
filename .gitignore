@@ -14,3 +14,6 @@ android-sim/build/
 
 spider/out/
 spider/dex/
+
+.gh-token
+.github-token
