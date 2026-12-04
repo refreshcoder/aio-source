@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>TVBox Hub · 聚合树</title>
+    <style>
+      :root {
+        --bg: #0b0f17;
+        --panel: rgba(20, 27, 40, 0.84);
+        --border: rgba(148, 163, 184, 0.16);
+        --text: #e6edf7;
+        --muted: #8b9bb4;
+        --green: #34d399;
+        --amber: #fbbf24;
+        --red: #f87171;
+        --blue: #60a5fa;
+        --violet: #a78bfa;
+        --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        min-height: 100vh;
+        background:
+          radial-gradient(1000px 560px at 10% -10%, rgba(96, 165, 250, 0.16), transparent 60%),
+          radial-gradient(900px 520px at 96% 0%, rgba(167, 139, 250, 0.12), transparent 55%),
+          var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+          "Microsoft YaHei", sans-serif;
+        line-height: 1.55;
+      }
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 30px 20px 60px; }
+      header.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: flex-end; margin-bottom: 20px; }
+      .brand { display: flex; align-items: center; gap: 14px; }
+      .logo {
+        width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center;
+        background: linear-gradient(145deg, rgba(96, 165, 250, 0.95), rgba(167, 139, 250, 0.9));
+        color: #0b0f17; font-weight: 800; font-size: 18px;
+      }
+      h1 { margin: 0; font-size: 24px; letter-spacing: 0.3px; }
+      .sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+      .nav { display: flex; flex-wrap: wrap; gap: 8px; }
+      .nav a, .nav button {
+        border: 1px solid var(--border); background: rgba(15, 23, 42, 0.55); color: #bfdbfe;
+        padding: 6px 11px; border-radius: 9px; text-decoration: none; font-size: 12px; cursor: pointer;
+        font-family: var(--mono);
+      }
+      .nav a:hover, .nav button:hover { border-color: rgba(96, 165, 250, 0.45); background: rgba(37, 99, 235, 0.16); }
+
+      .banner {
+        display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center;
+        padding: 12px 16px; margin-bottom: 16px; border-radius: 13px;
+        border: 1px solid rgba(96, 165, 250, 0.25); background: rgba(30, 58, 138, 0.18);
+        font-size: 13px;
+      }
+      .banner b { color: #bfdbfe; font-weight: 600; }
+      .banner .grow { flex: 1; }
+      .badge {
+        display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px;
+        font-size: 11px; border: 1px solid transparent; white-space: nowrap;
+      }
+      .badge.single { color: var(--green); background: rgba(6, 78, 59, 0.35); border-color: rgba(52, 211, 153, 0.25); }
+      .badge.merged { color: var(--violet); background: rgba(76, 29, 149, 0.3); border-color: rgba(167, 139, 250, 0.25); }
+      .badge.muted { color: var(--muted); background: rgba(51, 65, 85, 0.3); border-color: var(--border); }
+      .badge.chosen { color: #0b0f17; background: var(--green); border-color: transparent; font-weight: 600; }
+
+      .stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+      .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 13px; padding: 12px 14px; }
+      .stat .label { color: var(--muted); font-size: 11px; letter-spacing: 0.4px; }
+      .stat .value { font-family: var(--mono); font-size: 23px; font-weight: 700; margin-top: 3px; }
+      .stat .hint { color: var(--muted); font-size: 11px; margin-top: 2px; }
+
+      .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+      .toolbar input {
+        flex: 1 1 260px; min-width: 200px; background: rgba(2, 6, 23, 0.5);
+        border: 1px solid var(--border); border-radius: 9px; color: var(--text);
+        padding: 8px 11px; font-size: 13px; outline: none;
+      }
+      .toolbar input:focus { border-color: rgba(96, 165, 250, 0.5); }
+      .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 9px; overflow: hidden; }
+      .seg button {
+        border: 0; background: transparent; color: var(--muted); padding: 7px 11px; font-size: 12px; cursor: pointer;
+      }
+      .seg button.active { background: rgba(37, 99, 235, 0.25); color: #dbeafe; }
+      .toolbar .plain {
+        border: 1px solid var(--border); background: rgba(2, 6, 23, 0.4); color: var(--muted);
+        border-radius: 9px; padding: 7px 11px; font-size: 12px; cursor: pointer;
+      }
+      .toolbar .plain:hover { color: var(--text); border-color: rgba(148, 163, 184, 0.35); }
+
+      .tree { display: flex; flex-direction: column; gap: 10px; }
+      details.source {
+        background: var(--panel); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+      }
+      details.source > summary {
+        list-style: none; cursor: pointer; padding: 13px 15px; display: flex; flex-wrap: wrap; gap: 10px;
+        align-items: center;
+      }
+      details.source > summary::-webkit-details-marker { display: none; }
+      details.source > summary:hover { background: rgba(148, 163, 184, 0.04); }
+      .chev { width: 14px; color: var(--muted); font-family: var(--mono); transition: transform 0.15s ease; }
+      details[open] > summary .chev { transform: rotate(90deg); }
+      .s-name { font-weight: 600; }
+      .s-id { color: var(--muted); font-family: var(--mono); font-size: 11px; }
+      .s-meta { color: var(--muted); font-size: 12px; }
+      .s-err { color: #fca5a5; font-size: 12px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .spacer { flex: 1; }
+      .source-body { border-top: 1px solid rgba(148, 163, 184, 0.1); padding: 10px 15px 14px 30px; }
+
+      .node { margin: 6px 0; }
+      details.node { border-left: 1px dashed rgba(148, 163, 184, 0.22); padding-left: 12px; }
+      details.node > summary {
+        list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+        padding: 5px 0; font-size: 13px;
+      }
+      details.node > summary::-webkit-details-marker { display: none; }
+      .n-name { font-weight: 500; }
+      .n-meta { color: var(--muted); font-size: 11px; font-family: var(--mono); }
+      .children { margin-left: 6px; }
+
+      .leaf {
+        border: 1px solid rgba(148, 163, 184, 0.12); border-radius: 10px;
+        padding: 9px 11px; margin: 6px 0; background: rgba(2, 6, 23, 0.28);
+      }
+      .leaf.chosen { border-color: rgba(52, 211, 153, 0.45); background: rgba(6, 78, 59, 0.16); }
+      .leaf-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .leaf-title { font-size: 13px; font-weight: 600; }
+      .samples { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+      .chip {
+        font-size: 10px; color: #cbd5e1; background: rgba(51, 65, 85, 0.35);
+        border: 1px solid rgba(148, 163, 184, 0.14); border-radius: 999px; padding: 2px 7px;
+        max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      }
+      .empty { color: var(--muted); padding: 30px; text-align: center; border: 1px dashed var(--border); border-radius: 14px; }
+      .muted { color: var(--muted); }
+      footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 12px; margin-top: 22px; }
+      footer a { color: #93c5fd; text-decoration: none; }
+      @media (max-width: 900px) {
+        .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .stats .stat:last-child { grid-column: span 2; }
+        .source-body { padding-left: 16px; }
+        .wrap { padding: 20px 13px 40px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <div class="brand">
+          <div class="logo">TV</div>
+          <div>
+            <h1>聚合树</h1>
+            <div class="sub">源 → 多仓 → 单仓配置 → 站点，按 spider 分组观察</div>
+          </div>
+        </div>
+        <nav class="nav">
+          <a href="/">← 状态页</a>
+          <a href="/tvbox.json">/tvbox.json</a>
+          <a href="/console">配置控制台</a>
+          <a href="/multi.json">/multi.json</a>
+          <a href="/home.json">/home.json</a>
+          <a href="/status.json">/status.json</a>
+          <button id="refresh" type="button">刷新</button>
+        </nav>
+      </header>
+
+      <div class="banner" id="banner">
+        <span id="mode-badge" class="badge muted">加载中</span>
+        <span id="selected-text" class="grow">正在读取聚合树…</span>
+        <span class="muted" id="updated"></span>
+      </div>
+
+      <section class="stats">
+        <div class="stat"><div class="label">源</div><div class="value" id="st-sources">—</div><div class="hint" id="st-status">—</div></div>
+        <div class="stat"><div class="label">单仓叶子</div><div class="value" id="st-leaves">—</div><div class="hint">可独立使用的配置</div></div>
+        <div class="stat"><div class="label">可用站点</div><div class="value" id="st-available">—</div><div class="hint">所有叶子合计</div></div>
+        <div class="stat"><div class="label">当前 /tvbox.json</div><div class="value" id="st-selected">—</div><div class="hint" id="st-selected-name">—</div></div>
+        <div class="stat"><div class="label">spider 分组</div><div class="value" id="st-spiders">—</div><div class="hint" id="st-excluded">—</div></div>
+      </section>
+
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="搜索源 / 子仓 / 站点名…" autocomplete="off" />
+        <div class="seg" id="status-filter">
+          <button data-status="all" class="active" type="button">全部</button>
+          <button data-status="healthy" type="button">正常</button>
+          <button data-status="degraded" type="button">降级</button>
+          <button data-status="failed" type="button">失败</button>
+        </div>
+        <button class="plain" id="expand" type="button">全部展开</button>
+        <button class="plain" id="collapse" type="button">全部收起</button>
+      </div>
+
+      <section class="tree" id="tree">
+        <div class="empty">加载中…</div>
+      </section>
+
+      <footer>
+        <div>TVBox Hub · 聚合树只展示配置结构，不存储影视内容</div>
+        <div><span id="countdown">60</span>s 后自动刷新 · <a href="/api/tree">/api/tree</a></div>
+      </footer>
+    </div>
+
+    <script>
+      const REFRESH_SECONDS = 60;
+      const state = { data: null, query: '', status: 'all' };
+      let countdown = REFRESH_SECONDS;
+      let timer = null;
+
+      const el = (id) => document.getElementById(id);
+      const esc = (value) =>
+        String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+      const fmt = (n) => Number(n || 0).toLocaleString('zh-CN');
+
+      function spiderHost(spider) {
+        if (!spider) return '无 spider';
+        try {
+          return new URL(String(spider).split(';')[0]).host;
+        } catch {
+          return String(spider).split(';')[0];
+        }
+      }
+
+      function statusPill(status) {
+        const map = {
+          healthy: ['healthy', '正常'],
+          degraded: ['degraded', '降级'],
+          failed: ['failed', '失败'],
+          unknown: ['unknown', '未知'],
+        };
+        const [cls, label] = map[status] || map.unknown;
+        return '<span class="badge ' + cls + '">' + label + '</span>';
+      }
+
+      function renderLeaf(node, source) {
+        const selected = state.data?.selected;
+        const chosen =
+          selected &&
+          source.id === selected.sourceId &&
+          (node.url === selected.url || node.name === selected.partName);
+        const samples = Array.isArray(node.sample) ? node.sample : [];
+        return (
+          '<div class="leaf' + (chosen ? ' chosen' : '') + '">' +
+          '<div class="leaf-head">' +
+          '<span class="leaf-title">' + esc(node.name || source.name) + '</span>' +
+          '<span class="badge muted">单仓</span>' +
+          (chosen ? '<span class="badge chosen">当前使用</span>' : '') +
+          '<span class="n-meta">' + fmt(node.sites) + ' 站点 · ' + esc(spiderHost(node.spider)) + '</span>' +
+          (node.parses ? '<span class="n-meta">解析 ' + fmt(node.parses) + '</span>' : '') +
+          '</div>' +
+          (samples.length
+            ? '<div class="samples">' +
+              samples.map((site) => '<span class="chip" title="' + esc(site.key) + '">' + esc(site.name) + '</span>').join('') +
+              (node.sites > samples.length ? '<span class="chip">+ ' + fmt(node.sites - samples.length) + '</span>' : '') +
+              '</div>'
+            : '') +
+          '</div>'
+        );
+      }
+
+      function renderNode(node, source, depth) {
+        if (!node) return '<div class="muted">没有树数据（可能是旧缓存）</div>';
+        if (node.kind === 'error') {
+          return (
+            '<div class="node"><div class="leaf"><div class="leaf-head">' +
+            '<span class="leaf-title">' + esc(node.name || '子仓') + '</span>' +
+            '<span class="badge failed">失败</span>' +
+            '<span class="s-err">' + esc(node.error || '加载失败') + '</span>' +
+            '</div></div></div>'
+          );
+        }
+        if (node.kind === 'multi') {
+          const children = Array.isArray(node.children) ? node.children : [];
+          return (
+            '<details class="node multi"' + (depth < 1 ? ' open' : '') + '>' +
+            '<summary><span class="chev">›</span>' +
+            '<span class="n-name">' + esc(node.name || source.name) + '</span>' +
+            '<span class="badge muted">多仓</span>' +
+            '<span class="n-meta">' + children.length + ' 子仓 · ' + fmt(node.sites) + ' 站点</span>' +
+            (node.partial ? '<span class="badge degraded">部分失败</span>' : '') +
+            '</summary><div class="children">' +
+            children.map((child) => renderNode(child, source, depth + 1)).join('') +
+            '</div></details>'
+          );
+        }
+        return renderLeaf(node, source);
+      }
+
+      function renderSource(source) {
+        const selected = state.data?.selected && state.data.selected.sourceId === source.id;
+        const tree = source.tree;
+        const leaves = source.parts || 0;
+        const err = source.error || (source.warnings && source.warnings[0]) || '';
+        return (
+          '<details class="source"' + (selected ? ' open' : '') + '>' +
+          '<summary>' +
+          '<span class="chev">›</span>' +
+          statusPill(source.status) +
+          '<span class="s-name">' + esc(source.name) + '</span>' +
+          '<span class="s-id">' + esc(source.id) + ' · P' + (source.priority ?? 0) + '</span>' +
+          '<span class="s-meta">' + fmt(source.sites) + ' 站点 · ' + leaves + ' 仓 · ' + fmt(source.latencyMs) + 'ms</span>' +
+          (selected ? '<span class="badge chosen">当前使用</span>' : '') +
+          (source.stale ? '<span class="badge degraded">缓存</span>' : '') +
+          '<span class="spacer"></span>' +
+          (err ? '<span class="s-err" title="' + esc(err) + '">' + esc(err) + '</span>' : '') +
+          '</summary>' +
+          '<div class="source-body">' +
+          (tree ? renderNode(tree, source, 0) : '<div class="muted">没有树数据；查看日志或 /status.json</div>') +
+          '</div></details>'
+        );
+      }
+
+      function visible(sources) {
+        const query = state.query.trim().toLowerCase();
+        return sources.filter((source) => {
+          if (state.status !== 'all' && source.status !== state.status) return false;
+          if (!query) return true;
+          const haystack = JSON.stringify({
+            name: source.name,
+            id: source.id,
+            tree: source.tree,
+          }).toLowerCase();
+          return haystack.includes(query);
+        });
+      }
+
+      function render() {
+        const data = state.data;
+        if (!data) return;
+        const totals = data.totals || {};
+        const sources = [...(data.sources || [])].sort(
+          (a, b) => (b.priority || 0) - (a.priority || 0) || String(a.name).localeCompare(String(b.name), 'zh-CN'),
+        );
+        const filtered = visible(sources);
+
+        const mode = data.mode || (totals.mode === 'merged' ? 'merged' : 'single');
+        const modeBadge = el('mode-badge');
+        modeBadge.textContent = mode === 'single' ? '单仓直出模式' : '兼容合并模式';
+        modeBadge.className = 'badge ' + (mode === 'single' ? 'single' : 'merged');
+
+        const selected = data.selected;
+        const selectedLabel = selected
+          ? selected.partName && selected.partName !== selected.sourceName
+            ? selected.sourceName + ' · ' + selected.partName
+            : selected.sourceName
+          : '';
+        el('selected-text').innerHTML = selected
+          ? '当前 <b>/tvbox.json</b>：' + esc(selectedLabel) + '（' + fmt(selected.sites) + ' 站点）'
+          : '当前 <b>/tvbox.json</b>：' + fmt(totals.sites) + ' 站点（合并模式）';
+        el('updated').textContent = data.checkedAt ? '检查于 ' + new Date(data.checkedAt).toLocaleString('zh-CN') : '';
+
+        el('st-sources').textContent = fmt(totals.sources);
+        el('st-status').textContent = '正常 ' + fmt(totals.healthy) + ' · 降级 ' + fmt(totals.degraded) + ' · 失败 ' + fmt(totals.failed);
+        el('st-leaves').textContent = fmt(totals.leaves);
+        el('st-available').textContent = fmt(totals.availableSites ?? totals.sites);
+        el('st-selected').textContent = fmt(totals.sites);
+        el('st-selected-name').textContent = selected ? selectedLabel : '合并结果';
+        el('st-spiders').textContent = fmt((data.spider && data.spider.groups && data.spider.groups.length) || 0);
+        el('st-excluded').textContent = '排除 ' + fmt(totals.excludedBySpider) + ' 站点';
+
+        el('tree').innerHTML = filtered.length
+          ? filtered.map(renderSource).join('')
+          : '<div class="empty">没有匹配的源</div>';
+      }
+
+      async function load() {
+        try {
+          const response = await fetch('/api/tree', { cache: 'no-store' });
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          state.data = await response.json();
+          render();
+        } catch (error) {
+          el('tree').innerHTML = '<div class="empty">无法获取聚合树：' + esc(error.message) + '</div>';
+        }
+        countdown = REFRESH_SECONDS;
+        el('countdown').textContent = String(countdown);
+      }
+
+      el('search').addEventListener('input', (event) => {
+        state.query = event.target.value;
+        render();
+      });
+
+      el('status-filter').addEventListener('click', (event) => {
+        const button = event.target.closest('button[data-status]');
+        if (!button) return;
+        state.status = button.dataset.status;
+        for (const item of el('status-filter').querySelectorAll('button')) {
+          item.classList.toggle('active', item === button);
+        }
+        render();
+      });
+
+      el('expand').addEventListener('click', () => {
+        for (const details of document.querySelectorAll('#tree details')) details.open = true;
+      });
+      el('collapse').addEventListener('click', () => {
+        for (const details of document.querySelectorAll('#tree details')) details.open = false;
+      });
+      el('refresh').addEventListener('click', load);
+
+      setInterval(() => {
+        if (document.visibilityState === 'hidden') return;
+        countdown -= 1;
+        if (countdown <= 0) load();
+        else el('countdown').textContent = String(countdown);
+      }, 1000);
+
+      load();
+    </script>
+  </body>
+</html>

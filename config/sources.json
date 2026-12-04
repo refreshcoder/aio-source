@@ -1,0 +1,703 @@
+{
+  "$schema": "./sources.schema.json",
+  "description": "TVBox / 影视仓 源清单。默认从聚玩盒子 jsonlist 等公开页面收集，仅做聚合与可用性治理；请遵守当地法律与各源作者的使用条款。",
+  "settings": {
+    "refreshIntervalMinutes": 30,
+    "fetchTimeoutMs": 15000,
+    "fetchRetries": 1,
+    "concurrency": 4,
+    "childConcurrency": 6,
+    "maxNestedDepth": 2,
+    "maxChildrenPerMulti": 60,
+    "maxChildrenPerSource": 200,
+    "sourceTimeoutMs": 120000,
+    "staleTtlHours": 72,
+    "minSitesPerSource": 1,
+    "maxSites": 800,
+    "maxSitesPerSource": 500,
+    "maxParses": 40,
+    "maxLives": 120,
+    "spiderStrategy": "compatible",
+    "aggregationMode": "single",
+    "multiMode": "leaves",
+    "homeSections": {
+      "enabled": true,
+      "max": 6
+    },
+    "localToken": {
+      "enabled": true,
+      "url": "http://127.0.0.1:15978/token.json",
+      "configUrl": "http://127.0.0.1:15978/config"
+    },
+    "configCenter": {
+      "enabled": true,
+      "name": "⚙ 聚合配置中心",
+      "jar": "",
+      "url": ""
+    },
+    "credentials": {
+      "enabled": false,
+      "file": "config/credentials.json",
+      "path": "credential",
+      "token": ""
+    },
+    "historyKeep": 24,
+    "publishDir": "dist",
+    "dataDir": "data",
+    "publicBaseUrl": "",
+    "allowPrivateHosts": false,
+    "logLevel": "info",
+    "server": {
+      "host": "127.0.0.1",
+      "port": 8080,
+      "adminToken": "",
+      "trustProxy": true
+    },
+    "breaker": {
+      "failureThreshold": 3,
+      "cooldownMinutes": 10,
+      "maxCooldownMinutes": 180
+    }
+  },
+  "sources": [
+    {
+      "id": "feimao",
+      "name": "肥猫",
+      "priority": 100,
+      "enabled": true,
+      "tags": [
+        "综合",
+        "单仓"
+      ],
+      "urls": [
+        "https://6296.kstore.vip/facat.json"
+      ]
+    },
+    {
+      "id": "laoliubei",
+      "name": "老刘备",
+      "priority": 95,
+      "enabled": true,
+      "tags": [
+        "综合",
+        "单仓"
+      ],
+      "urls": [
+        "https://raw.liucn.cc/box/m.json"
+      ]
+    },
+    {
+      "id": "wangerxiao",
+      "name": "王二小",
+      "priority": 90,
+      "enabled": true,
+      "tags": [
+        "综合",
+        "单仓"
+      ],
+      "urls": [
+        "https://d.kstore.dev/download/9280/wex.json",
+        "https://9280.kstore.vip/newwex.json"
+      ]
+    },
+    {
+      "id": "4k",
+      "name": "4K小盒子",
+      "priority": 85,
+      "enabled": true,
+      "tags": [
+        "4K",
+        "单仓"
+      ],
+      "urls": [
+        "http://xhztv.top/4k.json"
+      ]
+    },
+    {
+      "id": "xiaohezi",
+      "name": "小盒子",
+      "priority": 80,
+      "enabled": true,
+      "tags": [
+        "综合",
+        "单仓"
+      ],
+      "urls": [
+        "http://xhztv.top/xhz"
+      ]
+    },
+    {
+      "id": "tinghao",
+      "name": "挺好分享多仓",
+      "priority": 75,
+      "enabled": true,
+      "tags": [
+        "多仓"
+      ],
+      "urls": [
+        "http://ztha.top/TVBox/GYCK.json"
+      ]
+    },
+    {
+      "id": "shiguang",
+      "name": "拾光多仓",
+      "priority": 70,
+      "enabled": false,
+      "tags": [
+        "多仓"
+      ],
+      "note": "示例：上游当前不稳定，默认关闭。确认可用后把 enabled 改为 true。",
+      "urls": [
+        "http://xmbjm.fh4u.org/dc.txt"
+      ]
+    },
+    {
+      "id": "fantaiying",
+      "name": "饭太硬",
+      "priority": 65,
+      "enabled": false,
+      "tags": [
+        "综合",
+        "单仓"
+      ],
+      "note": "示例：域名经常变化，请自行替换为当前可用地址。",
+      "urls": [
+        "http://www.xn--sss604efuw.xyz/tv"
+      ]
+    },
+    {
+      "id": "ouge",
+      "name": "讴歌",
+      "priority": 60,
+      "enabled": false,
+      "tags": [
+        "多仓"
+      ],
+      "note": "示例：部分线路对海外/机房 IP 返回 403，可在本地网络环境启用。",
+      "urls": [
+        "http://tv.nxog.top/m/",
+        "https://欧歌.v.nxog.top/m/"
+      ]
+    },
+    {
+      "id": "gaotian",
+      "name": "高天流云",
+      "priority": 130,
+      "enabled": true,
+      "tags": [
+        "综合",
+        "单仓"
+      ],
+      "urls": [
+        "https://raw.githubusercontent.com/gaotianliuyun/gao/master/js.json",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js.json"
+      ],
+      "note": "聚玩盒子 jsonlist；约 297 站点"
+    },
+    {
+      "id": "jiekou",
+      "name": "拾光趣乐屋",
+      "priority": 125,
+      "enabled": true,
+      "tags": [
+        "综合",
+        "单仓"
+      ],
+      "urls": [
+        "https://jiekou.netlify.app/svip.json"
+      ],
+      "note": "聚玩盒子 jsonlist；约 244 站点"
+    },
+    {
+      "id": "yw",
+      "name": "心魔在线",
+      "priority": 120,
+      "enabled": true,
+      "tags": [
+        "综合",
+        "单仓"
+      ],
+      "urls": [
+        "https://raw.githubusercontent.com/yw88075/tvbox/main/yw.json",
+        "https://gh-proxy.com/raw.githubusercontent.com/yw88075/tvbox/main/yw.json"
+      ],
+      "note": "聚玩盒子 jsonlist；约 151 站点"
+    },
+    {
+      "id": "bbm",
+      "name": "幸福年年",
+      "priority": 115,
+      "enabled": true,
+      "tags": [
+        "综合",
+        "单仓"
+      ],
+      "urls": [
+        "http://150.158.52.248/tgyg/bbm.json"
+      ],
+      "note": "聚玩盒子 jsonlist；约 120 站点"
+    },
+    {
+      "id": "clun",
+      "name": "Clun在线",
+      "priority": 110,
+      "enabled": true,
+      "tags": [
+        "综合",
+        "单仓"
+      ],
+      "urls": [
+        "https://clun.top/box.json"
+      ],
+      "note": "聚玩盒子 jsonlist；约 93 站点"
+    },
+    {
+      "id": "bh",
+      "name": "宝盒备用",
+      "priority": 105,
+      "enabled": true,
+      "tags": [
+        "综合",
+        "单仓"
+      ],
+      "urls": [
+        "https://raw.githubusercontent.com/guot55/yg/main/pg/bh.json",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/guot55/yg/main/pg/bh.json"
+      ],
+      "note": "聚玩盒子 jsonlist；约 76 站点"
+    },
+    {
+      "id": "noimank",
+      "name": "CandyMu",
+      "priority": 98,
+      "enabled": true,
+      "tags": [
+        "综合",
+        "单仓"
+      ],
+      "urls": [
+        "https://gitlab.com/noimank/tvbox/-/raw/main/tvbox1.json"
+      ],
+      "note": "聚玩盒子 jsonlist；约 64 站点"
+    },
+    {
+      "id": "x4",
+      "name": "X4菠菜园",
+      "priority": 92,
+      "enabled": true,
+      "tags": [
+        "综合",
+        "单仓"
+      ],
+      "urls": [
+        "https://0.wudaozhe.net/5/x4.json"
+      ],
+      "note": "聚玩盒子 jsonlist；约 52 站点"
+    },
+    {
+      "id": "cttv",
+      "name": "刺桐娱乐",
+      "priority": 88,
+      "enabled": true,
+      "tags": [
+        "综合",
+        "单仓"
+      ],
+      "urls": [
+        "https://www.cttv.vip/ys/json/ctys.json"
+      ],
+      "note": "聚玩盒子 jsonlist；约 50 站点"
+    },
+    {
+      "id": "xyq",
+      "name": "香雅晴线",
+      "priority": 84,
+      "enabled": true,
+      "tags": [
+        "综合",
+        "单仓"
+      ],
+      "urls": [
+        "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json"
+      ],
+      "note": "聚玩盒子 jsonlist；约 48 站点"
+    },
+    {
+      "id": "thdjk",
+      "name": "挺好分享单仓",
+      "priority": 78,
+      "enabled": true,
+      "tags": [
+        "综合",
+        "单仓"
+      ],
+      "urls": [
+        "https://ztha.top/TVBox/thdjk.json"
+      ],
+      "note": "聚玩盒子 jsonlist；约 48 站点"
+    },
+    {
+      "id": "xiaye",
+      "name": "夏夏影视",
+      "priority": 72,
+      "enabled": true,
+      "tags": [
+        "综合",
+        "单仓"
+      ],
+      "urls": [
+        "https://11405.kstore.space/xiaye/qk4k.json"
+      ],
+      "note": "聚玩盒子 jsonlist；约 43 站点"
+    },
+    {
+      "id": "kai",
+      "name": "机缘巧盒凯弟",
+      "priority": 68,
+      "enabled": true,
+      "tags": [
+        "综合",
+        "单仓"
+      ],
+      "urls": [
+        "https://jihulab.com/jyqhkd/kd/-/raw/main/kai.json"
+      ],
+      "note": "聚玩盒子 jsonlist；约 28 站点"
+    },
+    {
+      "id": "xhztv-dc",
+      "name": "小盒子多仓",
+      "priority": 65,
+      "enabled": true,
+      "tags": [
+        "多仓"
+      ],
+      "urls": [
+        "http://xhztv.top/dc"
+      ],
+      "note": "聚玩盒子 jsonlist；约 17 个子仓"
+    },
+    {
+      "id": "xhztv-dcb",
+      "name": "小盒子多仓（备）",
+      "priority": 62,
+      "enabled": false,
+      "tags": [
+        "多仓"
+      ],
+      "urls": [
+        "http://xhztv.top/DC.txt"
+      ],
+      "note": "聚玩盒子 jsonlist；约 11 个子仓，默认关闭以控制构建时长"
+    },
+    {
+      "id": "jwh-6fe13933",
+      "name": "月光宝盒1",
+      "priority": 120,
+      "enabled": true,
+      "tags": [
+        "juwanhezi",
+        "单仓"
+      ],
+      "urls": [
+        "https://raw.githubusercontent.com/guot55/yg/refs/heads/main/ygbox.json"
+      ],
+      "note": "聚玩盒子 jsonlist · 179"
+    },
+    {
+      "id": "jwh-89f3c03e",
+      "name": "黄金在线",
+      "priority": 112,
+      "enabled": true,
+      "tags": [
+        "juwanhezi",
+        "单仓"
+      ],
+      "urls": [
+        "https://gitlab.com/lzc1021lzc/hjfggzs.hjys/-/raw/main/hjys.free.json"
+      ],
+      "note": "聚玩盒子 jsonlist · 105"
+    },
+    {
+      "id": "jwh-20553160",
+      "name": "南风线路",
+      "priority": 108,
+      "enabled": true,
+      "tags": [
+        "juwanhezi",
+        "单仓"
+      ],
+      "urls": [
+        "https://gh-proxy.com/https://raw.githubusercontent.com/yoursmile66/TVBox/refs/heads/main/XC.json"
+      ],
+      "note": "聚玩盒子 jsonlist · 96"
+    },
+    {
+      "id": "jwh-2deb7db8",
+      "name": "王二小备用",
+      "priority": 108,
+      "enabled": true,
+      "tags": [
+        "juwanhezi",
+        "单仓"
+      ],
+      "urls": [
+        "https://9280.kstore.vip/aiwex.json"
+      ],
+      "note": "聚玩盒子 jsonlist · 95"
+    },
+    {
+      "id": "jwh-9900cbf9",
+      "name": "牛二线路",
+      "priority": 108,
+      "enabled": true,
+      "tags": [
+        "juwanhezi",
+        "单仓"
+      ],
+      "urls": [
+        "https://9280.kstore.space/wex.json"
+      ],
+      "note": "聚玩盒子 jsonlist · 95"
+    },
+    {
+      "id": "jwh-a47397e2",
+      "name": "嗷呜2线",
+      "priority": 102,
+      "enabled": true,
+      "tags": [
+        "juwanhezi",
+        "单仓"
+      ],
+      "urls": [
+        "https://9763.kstore.vip/aowu.json"
+      ],
+      "note": "聚玩盒子 jsonlist · 84"
+    },
+    {
+      "id": "jwh-400992d0",
+      "name": "星微Vip",
+      "priority": 96,
+      "enabled": true,
+      "tags": [
+        "juwanhezi",
+        "单仓"
+      ],
+      "urls": [
+        "https://7337.kstore.vip/xw/测试勿传"
+      ],
+      "note": "聚玩盒子 jsonlist · 72"
+    },
+    {
+      "id": "jwh-60078f87",
+      "name": "机缘巧盒凯弟",
+      "priority": 92,
+      "enabled": true,
+      "tags": [
+        "juwanhezi",
+        "单仓"
+      ],
+      "urls": [
+        "https://jihulab.com/jyqhkd1/kai/-/raw/main/机缘巧盒凯弟.json"
+      ],
+      "note": "聚玩盒子 jsonlist · 63"
+    },
+    {
+      "id": "jwh-108118ef",
+      "name": "饭太硬3",
+      "priority": 85,
+      "enabled": true,
+      "tags": [
+        "juwanhezi",
+        "单仓"
+      ],
+      "urls": [
+        "http://www.饭太硬.art/tv"
+      ],
+      "note": "聚玩盒子 jsonlist · 50"
+    },
+    {
+      "id": "jwh-ae850d14",
+      "name": "ray",
+      "priority": 84,
+      "enabled": true,
+      "tags": [
+        "juwanhezi",
+        "单仓"
+      ],
+      "urls": [
+        "https://raw.githubusercontent.com/dxawi/0/main/0.json"
+      ],
+      "note": "聚玩盒子 jsonlist · 47"
+    },
+    {
+      "id": "jwh-12befabf",
+      "name": "肥猫.net",
+      "priority": 80,
+      "enabled": true,
+      "tags": [
+        "juwanhezi",
+        "单仓"
+      ],
+      "urls": [
+        "http://肥猫.net/"
+      ],
+      "note": "聚玩盒子 jsonlist · 41"
+    },
+    {
+      "id": "jwh-9955aecf",
+      "name": "FongMI线路",
+      "priority": 76,
+      "enabled": true,
+      "tags": [
+        "juwanhezi",
+        "单仓"
+      ],
+      "urls": [
+        "https://gh-proxy.com/raw.githubusercontent.com//gaotianliuyun/gao/master/0827.json"
+      ],
+      "note": "聚玩盒子 jsonlist · 33"
+    },
+    {
+      "id": "jwh-1e08a184",
+      "name": "少儿频道",
+      "priority": 75,
+      "enabled": true,
+      "tags": [
+        "juwanhezi",
+        "单仓"
+      ],
+      "urls": [
+        "https://jihulab.com/ymz1231/xymz/-/raw/main/ymshaoer"
+      ],
+      "note": "聚玩盒子 jsonlist · 30"
+    },
+    {
+      "id": "jwh-4b971730",
+      "name": "盒子迷2026",
+      "priority": 74,
+      "enabled": true,
+      "tags": [
+        "juwanhezi",
+        "单仓"
+      ],
+      "urls": [
+        "https://盒子迷.top/禁止贩卖"
+      ],
+      "note": "聚玩盒子 jsonlist · 29"
+    },
+    {
+      "id": "jwh-ac345d16",
+      "name": "周J线路",
+      "priority": 73,
+      "enabled": true,
+      "tags": [
+        "juwanhezi",
+        "单仓"
+      ],
+      "urls": [
+        "https://gh-proxy.com/raw.githubusercontent.com/zhoujck/config/main/box"
+      ],
+      "note": "聚玩盒子 jsonlist · 26"
+    },
+    {
+      "id": "jwh-74144ea8",
+      "name": "动漫专属",
+      "priority": 72,
+      "enabled": true,
+      "tags": [
+        "juwanhezi",
+        "单仓"
+      ],
+      "urls": [
+        "https://www.yingm.cc/dm/dm.json"
+      ],
+      "note": "聚玩盒子 jsonlist · 25"
+    },
+    {
+      "id": "jwh-9fe0922d",
+      "name": "X4菠菜园少儿",
+      "priority": 72,
+      "enabled": true,
+      "tags": [
+        "juwanhezi",
+        "单仓"
+      ],
+      "urls": [
+        "https://0.wudaozhe.net/5/tv少儿.json"
+      ],
+      "note": "聚玩盒子 jsonlist · 25"
+    },
+    {
+      "id": "jwh-da03bfce",
+      "name": "俊佬在线",
+      "priority": 72,
+      "enabled": true,
+      "tags": [
+        "juwanhezi",
+        "单仓"
+      ],
+      "urls": [
+        "http://home.jundie.top:81/top98.json"
+      ],
+      "note": "聚玩盒子 jsonlist · 24"
+    },
+    {
+      "id": "jwh-75795525",
+      "name": "zhangqun1818",
+      "priority": 70,
+      "enabled": true,
+      "tags": [
+        "juwanhezi",
+        "单仓"
+      ],
+      "urls": [
+        "http://zhangqun1818.serv00.net/zq/api.json"
+      ],
+      "note": "聚玩盒子 jsonlist · 19"
+    },
+    {
+      "id": "jwh-cef07a33",
+      "name": "老张线路",
+      "priority": 70,
+      "enabled": true,
+      "tags": [
+        "juwanhezi",
+        "单仓"
+      ],
+      "urls": [
+        "https://zhangqun1818.serv00.net/zq/api.json"
+      ],
+      "note": "聚玩盒子 jsonlist · 19"
+    },
+    {
+      "id": "jwh-eaafbcce",
+      "name": "软件小哥",
+      "priority": 69,
+      "enabled": true,
+      "tags": [
+        "juwanhezi",
+        "单仓"
+      ],
+      "urls": [
+        "http://47.96.82.41:5188/svip/svip.json"
+      ],
+      "note": "聚玩盒子 jsonlist · 18"
+    },
+    {
+      "id": "jwh-339e227e",
+      "name": "宝盒线路2026",
+      "priority": 63,
+      "enabled": true,
+      "tags": [
+        "juwanhezi",
+        "单仓"
+      ],
+      "urls": [
+        "https://3043.kstore.space/bhvip/bh/bh2.json"
+      ],
+      "note": "聚玩盒子 jsonlist · 6"
+    }
+  ]
+}

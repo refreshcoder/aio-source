@@ -1,0 +1,77 @@
+name: aggregate
+
+on:
+  schedule:
+    # GitHub may delay scheduled runs; the service retries on its own schedule.
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Ignore the circuit breaker and fetch every source"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aggregate
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Test
+        run: npm test
+
+      - name: Aggregate
+        env:
+          TVBOXHUB_PUBLIC_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/publish
+        run: node src/cli.js build ${{ (github.event_name == 'workflow_dispatch' && inputs.force) && '--force' || '' }}
+
+      - name: Publish dist to the publish branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d)"
+          git -C "$work" init -q
+          git -C "$work" remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+
+          if git -C "$work" fetch -q --depth=1 origin publish; then
+            git -C "$work" checkout -q -B publish FETCH_HEAD
+          else
+            git -C "$work" checkout -q -B publish
+          fi
+
+          find "$work" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a dist/. "$work"/
+
+          cd "$work"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No content changes."
+            exit 0
+          fi
+          git -c user.name="tvbox-hub-bot" \
+              -c user.email="tvbox-hub-bot@users.noreply.github.com" \
+              commit -q -m "chore: publish $(date -u +%FT%TZ)"
+          git push -q origin publish
+
+      - name: Upload build artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tvbox-hub-dist
+          path: dist/
+          retention-days: 7

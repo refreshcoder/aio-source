@@ -1,0 +1,29 @@
+{
+  "$schema": "./sources.schema.json",
+  "description": "最小示例配置：复制为 config/sources.json 后按需增删源。",
+  "settings": {
+    "refreshIntervalMinutes": 30,
+    "publicBaseUrl": "",
+    "server": {
+      "host": "127.0.0.1",
+      "port": 8080,
+      "adminToken": ""
+    }
+  },
+  "sources": [
+    {
+      "id": "example-single",
+      "name": "示例单仓",
+      "priority": 100,
+      "enabled": true,
+      "urls": ["https://example.com/tvbox/config.json"]
+    },
+    {
+      "id": "example-multi",
+      "name": "示例多仓",
+      "priority": 90,
+      "enabled": false,
+      "urls": ["https://example.com/tvbox/multi.json"]
+    }
+  ]
+}

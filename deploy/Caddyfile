@@ -1,0 +1,18 @@
+# Caddy reverse proxy with automatic HTTPS.
+# Replace the domain, then: caddy reload --config /etc/caddy/Caddyfile
+tvbox.example.com {
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		-Server
+	}
+
+	# Aggregated config changes at most every refresh interval; let clients and
+	# CDNs cache it briefly while still picking up new builds quickly.
+	@config path /tvbox.json /multi.json /sources/* /index/* /history/*
+	header @config Cache-Control "public, max-age=60, stale-while-revalidate=300"
+
+	reverse_proxy 127.0.0.1:8080
+}

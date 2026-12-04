@@ -1,0 +1,30 @@
+[Unit]
+Description=TVBox Hub - high availability TVBox/影视仓 source aggregator
+Documentation=https://github.com/your-org/tvbox-hub
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=tvbox
+Group=tvbox
+WorkingDirectory=/opt/tvbox-hub
+Environment=NODE_ENV=production
+Environment=TVBOXHUB_HOST=127.0.0.1
+Environment=TVBOXHUB_PORT=8080
+EnvironmentFile=-/etc/tvbox-hub.env
+ExecStart=/usr/bin/node src/cli.js serve
+Restart=always
+RestartSec=5
+TimeoutStopSec=20
+KillSignal=SIGTERM
+
+# Hardening: the service only writes data/ and dist/.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/tvbox-hub/data /opt/tvbox-hub/dist
+
+[Install]
+WantedBy=multi-user.target

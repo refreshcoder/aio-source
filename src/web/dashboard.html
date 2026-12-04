@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>TVBox Hub · 源聚合状态</title>
+    <style>
+      :root {
+        --bg: #0b0f17;
+        --panel: rgba(20, 27, 40, 0.82);
+        --panel-solid: #141b28;
+        --border: rgba(148, 163, 184, 0.16);
+        --text: #e6edf7;
+        --muted: #8b9bb4;
+        --green: #34d399;
+        --amber: #fbbf24;
+        --red: #f87171;
+        --blue: #60a5fa;
+        --violet: #a78bfa;
+        --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        min-height: 100vh;
+        background:
+          radial-gradient(1100px 600px at 12% -10%, rgba(96, 165, 250, 0.18), transparent 60%),
+          radial-gradient(900px 500px at 95% 0%, rgba(167, 139, 250, 0.14), transparent 55%),
+          radial-gradient(700px 500px at 50% 110%, rgba(52, 211, 153, 0.08), transparent 60%),
+          var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+          "Microsoft YaHei", sans-serif;
+        line-height: 1.55;
+      }
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 20px 56px; }
+      header.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 26px; }
+      .brand { display: flex; align-items: center; gap: 14px; }
+      .logo {
+        width: 46px; height: 46px; border-radius: 13px;
+        display: grid; place-items: center;
+        background: linear-gradient(145deg, rgba(96, 165, 250, 0.95), rgba(167, 139, 250, 0.9));
+        color: #0b0f17; font-weight: 800; font-size: 20px;
+        box-shadow: 0 8px 30px rgba(96, 165, 250, 0.25);
+      }
+      h1 { font-size: 24px; margin: 0; letter-spacing: 0.3px; }
+      .sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+      .meta { display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 5px 10px; border-radius: 999px; font-size: 12px;
+        border: 1px solid var(--border); background: rgba(15, 23, 42, 0.55); color: var(--muted);
+        font-family: var(--mono);
+      }
+      .chip b { color: var(--text); font-weight: 600; }
+      a.chip { text-decoration: none; }
+      a.chip:hover { border-color: rgba(96, 165, 250, 0.45); color: #bfdbfe; }
+      .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+      .dot.ok { background: var(--green); box-shadow: 0 0 10px rgba(52, 211, 153, 0.7); }
+      .dot.bad { background: var(--red); box-shadow: 0 0 10px rgba(248, 113, 113, 0.7); }
+      .banner {
+        display: none; margin-bottom: 18px; padding: 12px 16px; border-radius: 12px;
+        border: 1px solid rgba(248, 113, 113, 0.35); background: rgba(127, 29, 29, 0.25);
+        color: #fecaca; font-size: 14px;
+      }
+      .banner.show { display: block; }
+      .cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+      .card {
+        background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+        padding: 14px 16px; backdrop-filter: blur(10px);
+      }
+      .card .label { color: var(--muted); font-size: 12px; letter-spacing: 0.4px; }
+      .card .value { font-size: 26px; font-weight: 700; font-family: var(--mono); margin-top: 4px; }
+      .card .hint { color: var(--muted); font-size: 11px; margin-top: 2px; }
+      .card.ok .value { color: var(--green); }
+      .card.warn .value { color: var(--amber); }
+      .card.bad .value { color: var(--red); }
+      .panel {
+        background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+        padding: 18px; margin-bottom: 18px; backdrop-filter: blur(10px);
+      }
+      .panel h2 { margin: 0 0 12px; font-size: 15px; letter-spacing: 0.4px; }
+      .panel h2 span { color: var(--muted); font-weight: 400; font-size: 12px; margin-left: 8px; }
+      .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 10px; }
+      .link-row {
+        display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+        background: rgba(2, 6, 23, 0.45); border: 1px solid var(--border); border-radius: 11px;
+      }
+      .link-row .name { min-width: 86px; font-size: 13px; color: var(--muted); }
+      .link-row code {
+        flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        font-family: var(--mono); font-size: 12px; color: #bfdbfe;
+      }
+      button.copy {
+        border: 1px solid rgba(96, 165, 250, 0.35); background: rgba(37, 99, 235, 0.16);
+        color: #bfdbfe; border-radius: 8px; padding: 5px 10px; font-size: 12px; cursor: pointer;
+        transition: background 0.15s ease;
+      }
+      button.copy:hover { background: rgba(37, 99, 235, 0.3); }
+      button.copy.done { border-color: rgba(52, 211, 153, 0.4); color: var(--green); background: rgba(6, 78, 59, 0.25); }
+      .table-wrap { overflow-x: auto; }
+      table { width: 100%; border-collapse: collapse; font-size: 13px; }
+      th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid rgba(148, 163, 184, 0.09); vertical-align: top; }
+      th { color: var(--muted); font-weight: 500; font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; }
+      tr:last-child td { border-bottom: 0; }
+      td.num { font-family: var(--mono); }
+      .pill {
+        display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px;
+        font-size: 11px; border: 1px solid transparent; white-space: nowrap;
+      }
+      .pill.healthy { color: var(--green); background: rgba(6, 78, 59, 0.35); border-color: rgba(52, 211, 153, 0.25); }
+      .pill.degraded { color: var(--amber); background: rgba(120, 53, 15, 0.32); border-color: rgba(251, 191, 36, 0.25); }
+      .pill.failed { color: var(--red); background: rgba(127, 29, 29, 0.32); border-color: rgba(248, 113, 113, 0.25); }
+      .pill.unknown { color: var(--muted); background: rgba(51, 65, 85, 0.3); border-color: var(--border); }
+      .src-name { font-weight: 600; }
+      .src-id { color: var(--muted); font-family: var(--mono); font-size: 11px; }
+      .err { color: #fca5a5; font-size: 12px; max-width: 360px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .muted { color: var(--muted); }
+      .spider-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+      .spider-item { border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; background: rgba(2, 6, 23, 0.35); }
+      .spider-item.chosen { border-color: rgba(52, 211, 153, 0.35); background: rgba(6, 78, 59, 0.14); }
+      .spider-item .g-name { font-size: 12px; color: var(--muted); }
+      .spider-item .g-val { font-family: var(--mono); font-size: 11px; color: #bfdbfe; word-break: break-all; margin-top: 4px; }
+      .spider-item .g-meta { margin-top: 6px; font-size: 11px; color: var(--muted); }
+      footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 12px; margin-top: 24px; }
+      footer a { color: #93c5fd; text-decoration: none; }
+      footer a:hover { text-decoration: underline; }
+      @media (max-width: 860px) {
+        .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .cards .card:last-child { grid-column: span 2; }
+        .wrap { padding: 22px 14px 40px; }
+        h1 { font-size: 20px; }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .card, .panel { animation: rise 0.35s ease both; }
+        @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <div class="brand">
+          <div class="logo">TV</div>
+          <div>
+            <h1>TVBox Hub</h1>
+            <div class="sub">多源聚合 · 故障转移 · 自更新 · 版本化发布</div>
+          </div>
+        </div>
+        <div class="meta">
+          <span class="chip"><span id="health-dot" class="dot"></span><span id="health-text">加载中</span></span>
+          <span class="chip">构建 <b id="build-id">—</b></span>
+          <span class="chip">更新 <b id="generated-at">—</b></span>
+          <span class="chip" id="mode-text">模式 —</span>
+          <a class="chip" href="/console">配置控制台 →</a>
+          <a class="chip" href="/tree">聚合树 →</a>
+          <span class="chip">版本 <b id="version">—</b></span>
+        </div>
+      </header>
+
+      <div id="banner" class="banner"></div>
+
+      <section class="cards">
+        <div class="card">
+          <div class="label">当前 /tvbox.json</div>
+          <div class="value" id="stat-sites">—</div>
+          <div class="hint" id="stat-parses">解析 —</div>
+        </div>
+        <div class="card ok">
+          <div class="label">正常源</div>
+          <div class="value" id="stat-healthy">—</div>
+          <div class="hint" id="stat-total">共 — 个源</div>
+        </div>
+        <div class="card warn">
+          <div class="label">降级源</div>
+          <div class="value" id="stat-degraded">—</div>
+          <div class="hint">使用缓存或部分子源</div>
+        </div>
+        <div class="card bad">
+          <div class="label">失败源</div>
+          <div class="value" id="stat-failed">—</div>
+          <div class="hint">熔断后自动重试</div>
+        </div>
+        <div class="card">
+          <div class="label" id="stat-excluded-label">spider 排除</div>
+          <div class="value" id="stat-excluded">—</div>
+          <div class="hint" id="stat-excluded-hint">可用多仓按源切换</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>订阅地址 <span>填入 TVBox / 影视仓的「配置地址」</span></h2>
+        <div class="links">
+          <div class="link-row">
+            <span class="name">聚合单仓</span>
+            <code id="link-tvbox">/tvbox.json</code>
+            <button class="copy" data-path="/tvbox.json">复制</button>
+          </div>
+          <div class="link-row">
+            <span class="name">多仓订阅</span>
+            <code id="link-multi">/multi.json</code>
+            <button class="copy" data-path="/multi.json">复制</button>
+          </div>
+          <div class="link-row">
+            <span class="name">主页接口</span>
+            <code id="link-home">/home.json</code>
+            <button class="copy" data-path="/home.json">复制</button>
+          </div>
+          <div class="link-row">
+            <span class="name">状态文件</span>
+            <code id="link-status">/status.json</code>
+            <button class="copy" data-path="/status.json">复制</button>
+          </div>
+          <div class="link-row">
+            <span class="name">Prometheus</span>
+            <code id="link-metrics">/metrics</code>
+            <button class="copy" data-path="/metrics">复制</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>源状态 <span id="table-hint"></span></h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>状态</th>
+                <th>源</th>
+                <th>站点</th>
+                <th>耗时</th>
+                <th>最近成功</th>
+                <th>错误 / 备注</th>
+              </tr>
+            </thead>
+            <tbody id="source-body">
+              <tr><td colspan="6" class="muted">加载中…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>spider 分组 <span>不同 jar 的 csp_* 站点不能混用，聚合时自动取最优组</span></h2>
+        <div id="spider-groups" class="spider-grid">
+          <div class="muted">加载中…</div>
+        </div>
+      </section>
+
+      <footer>
+        <div>TVBox Hub · 仅供聚合公开配置，不存储任何影视内容</div>
+        <div><span id="countdown">15</span>s 后刷新 · <a href="/healthz">/healthz</a> · <a href="/api/status">/api/status</a></div>
+      </footer>
+    </div>
+
+    <script>
+      const REFRESH_SECONDS = 15;
+      const el = (id) => document.getElementById(id);
+      let countdown = REFRESH_SECONDS;
+      let timer = null;
+      let lastData = null;
+
+      function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, (char) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+        })[char]);
+      }
+
+      function formatMs(value) {
+        if (value === null || value === undefined) return '—';
+        if (value < 1000) return Math.round(value) + 'ms';
+        return (value / 1000).toFixed(1) + 's';
+      }
+
+      function formatTime(iso) {
+        if (!iso) return '—';
+        const date = new Date(iso);
+        if (Number.isNaN(date.getTime())) return '—';
+        const pad = (n) => String(n).padStart(2, '0');
+        return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate()) +
+          ' ' + pad(date.getHours()) + ':' + pad(date.getMinutes()) + ':' + pad(date.getSeconds());
+      }
+
+      function ago(seconds) {
+        if (seconds === null || seconds === undefined) return '—';
+        if (seconds < 60) return seconds + ' 秒前';
+        if (seconds < 3600) return Math.floor(seconds / 60) + ' 分钟前';
+        if (seconds < 86400) return Math.floor(seconds / 3600) + ' 小时前';
+        return Math.floor(seconds / 86400) + ' 天前';
+      }
+
+      function statusPill(status) {
+        const map = {
+          healthy: ['healthy', '正常'],
+          degraded: ['degraded', '降级'],
+          failed: ['failed', '失败'],
+          unknown: ['unknown', '未知'],
+        };
+        const [cls, label] = map[status] || map.unknown;
+        return '<span class="pill ' + cls + '">' + label + '</span>';
+      }
+
+      function render(data) {
+        lastData = data;
+        const totals = data.totals || {};
+        el('version').textContent = data.version || '—';
+        el('build-id').textContent = data.buildId || '—';
+        el('generated-at').textContent = data.generatedAt ? formatTime(data.generatedAt) : '—';
+        el('stat-sites').textContent = totals.sites ?? 0;
+        el('stat-parses').textContent =
+          '可用 ' + (totals.availableSites ?? totals.sites ?? 0) + ' 站点 · ' +
+          (totals.leaves ?? 0) + ' 个单仓 · 解析 ' + (totals.parses ?? 0);
+        el('mode-text').textContent = (data.mode || totals.mode) === 'single' ? '模式 单仓直出' : '模式 兼容合并';
+        el('stat-healthy').textContent = totals.healthy ?? 0;
+        el('stat-total').textContent = '共 ' + (totals.sources ?? 0) + ' 个源';
+        el('stat-degraded').textContent = totals.degraded ?? 0;
+        el('stat-failed').textContent = totals.failed ?? 0;
+        const singleMode = (data.mode || totals.mode) === 'single';
+        el('stat-excluded-label').textContent = singleMode ? 'spider 分组' : 'spider 排除';
+        el('stat-excluded').textContent = singleMode
+          ? (data.spider && data.spider.groups ? data.spider.groups.length : 0)
+          : (totals.excludedBySpider ?? 0);
+        el('stat-excluded-hint').textContent = singleMode ? '不同 jar 各自独立' : '可用多仓按源切换';
+        el('table-hint').textContent = data.checkedAt ? '检查于 ' + formatTime(data.checkedAt) : '';
+
+        const dot = el('health-dot');
+        dot.className = 'dot ' + (data.ok ? 'ok' : 'bad');
+        el('health-text').textContent = data.ok ? '运行正常' : '聚合不可用';
+
+        const banner = el('banner');
+        if (!data.ok) {
+          banner.textContent = '聚合失败：' + (data.error || '所有源均不可用') + '。客户端仍会拿到上一版可用配置。';
+          banner.classList.add('show');
+        } else if (Array.isArray(totals.staleSources) && totals.staleSources.length > 0) {
+          banner.textContent = '以下源正在使用历史缓存：' + totals.staleSources.join('、');
+          banner.classList.add('show');
+          banner.style.borderColor = 'rgba(251, 191, 36, 0.35)';
+          banner.style.background = 'rgba(120, 53, 15, 0.22)';
+          banner.style.color = '#fde68a';
+        } else {
+          banner.classList.remove('show');
+          banner.style.borderColor = '';
+          banner.style.background = '';
+          banner.style.color = '';
+        }
+
+        const sources = Array.isArray(data.sources) ? data.sources : [];
+        if (sources.length === 0) {
+          el('source-body').innerHTML = '<tr><td colspan="6" class="muted">尚无源状态</td></tr>';
+        } else {
+          el('source-body').innerHTML = sources.map((source) => {
+            const warning = source.status === 'healthy' ? '' : (source.warnings && source.warnings[0]) || '';
+            const note = source.error || warning || source.note || '';
+            return '<tr>' +
+              '<td>' + statusPill(source.status) + '</td>' +
+              '<td><div class="src-name">' + escapeHtml(source.name) + '</div><div class="src-id">' +
+                escapeHtml(source.id) + (source.priority ? ' · P' + source.priority : '') + '</div></td>' +
+              '<td class="num">' + (source.sites ?? 0) + (source.parts > 1 ? '<span class="muted"> / ' + source.parts + '仓</span>' : '') + '</td>' +
+              '<td class="num">' + formatMs(source.latencyMs) + '</td>' +
+              '<td class="num">' + formatTime(source.lastSuccessAt) + '</td>' +
+              '<td class="err" title="' + escapeHtml(note) + '">' + escapeHtml(note || '—') + '</td>' +
+              '</tr>';
+          }).join('');
+        }
+
+        const spider = data.spider || {};
+        const groups = Array.isArray(spider.groups) ? spider.groups : [];
+        if (groups.length === 0) {
+          el('spider-groups').innerHTML = '<div class="muted">无 spider 信息</div>';
+        } else {
+          el('spider-groups').innerHTML = groups.map((group) => {
+            const title = group.chosen ? '当前选用' : '备选';
+            return '<div class="spider-item' + (group.chosen ? ' chosen' : '') + '">' +
+              '<div class="g-name">' + title + ' · ' + escapeHtml(group.id) + '</div>' +
+              '<div class="g-val">' + escapeHtml(group.spider || '无 spider（仅 XML / 外链站点）') + '</div>' +
+              '<div class="g-meta">' + group.sites + ' 站点 · ' + group.dependentSites + ' 个依赖 spider</div>' +
+              '</div>';
+          }).join('');
+        }
+
+        updateAge();
+      }
+
+      function updateAge() {
+        if (!lastData) return;
+        const checked = lastData.checkedAt ? Date.parse(lastData.checkedAt) : NaN;
+        if (Number.isFinite(checked)) {
+          el('generated-at').textContent = ago(Math.max(0, Math.round((Date.now() - checked) / 1000))) +
+            ' (' + formatTime(lastData.checkedAt) + ')';
+        }
+      }
+
+      function showError(error) {
+        const banner = el('banner');
+        banner.textContent = '无法获取状态：' + error.message;
+        banner.classList.add('show');
+        el('health-dot').className = 'dot bad';
+        el('health-text').textContent = '连接失败';
+      }
+
+      async function load() {
+        try {
+          const response = await fetch('/api/status', { cache: 'no-store' });
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          render(await response.json());
+        } catch (error) {
+          showError(error);
+        }
+        countdown = REFRESH_SECONDS;
+        el('countdown').textContent = String(countdown);
+      }
+
+      function tick() {
+        if (document.visibilityState === 'hidden') return;
+        countdown -= 1;
+        if (countdown <= 0) {
+          load();
+        } else {
+          el('countdown').textContent = String(countdown);
+          updateAge();
+        }
+      }
+
+      document.addEventListener('click', async (event) => {
+        const button = event.target.closest('button.copy');
+        if (!button) return;
+        const url = location.origin + button.dataset.path;
+        try {
+          await navigator.clipboard.writeText(url);
+        } catch {
+          const area = document.createElement('textarea');
+          area.value = url;
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand('copy');
+          area.remove();
+        }
+        const original = button.textContent;
+        button.textContent = '已复制';
+        button.classList.add('done');
+        setTimeout(() => {
+          button.textContent = original;
+          button.classList.remove('done');
+        }, 1400);
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') load();
+      });
+
+      load();
+      timer = setInterval(tick, 1000);
+      window.addEventListener('beforeunload', () => clearInterval(timer));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+.git
+.github
+node_modules
+data
+dist
+test
+demo
+*.log
+.env
+.DS_Store
+config/credentials.json

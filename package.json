@@ -1,0 +1,42 @@
+{
+  "name": "tvbox-hub",
+  "version": "0.1.0",
+  "description": "High-availability aggregator for TVBox / 影视仓 config sources: failover, self-update, last-known-good cache, versioned publishing and observability.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "main": "src/index.js",
+  "bin": {
+    "tvbox-hub": "src/cli.js"
+  },
+  "files": [
+    "src",
+    "config/sources.example.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node src/cli.js serve",
+    "serve": "node src/cli.js serve",
+    "serve:tailscale": "node src/cli.js serve --host tailscale",
+    "build": "node src/cli.js build",
+    "check": "node src/cli.js check",
+    "doctor": "node src/cli.js doctor",
+    "demo": "node demo/run-demo.js",
+    "test": "node --test --test-force-exit test/*.test.js",
+    "test:watch": "node --test --watch test/*.test.js",
+    "docker:build": "docker build -t tvbox-hub:dev .",
+    "selftest": "node src/cli.js selftest"
+  },
+  "keywords": [
+    "tvbox",
+    "影视仓",
+    "tvbox-config",
+    "aggregator",
+    "high-availability",
+    "failover"
+  ]
+}

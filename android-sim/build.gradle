@@ -1,0 +1,54 @@
+plugins {
+  id 'java'
+}
+
+repositories {
+  google()
+  mavenCentral()
+}
+
+java {
+  sourceCompatibility = JavaVersion.VERSION_17
+  targetCompatibility = JavaVersion.VERSION_17
+}
+
+sourceSets {
+  main {
+    java.srcDirs = ['../spider/src']
+  }
+}
+
+dependencies {
+  compileOnly 'org.robolectric:android-all:14-robolectric-10818077'
+  implementation 'org.json:json:20240303'
+
+  testImplementation 'junit:junit:4.13.2'
+  testImplementation('org.robolectric:robolectric:4.14.1') {
+    exclude group: 'androidx.test', module: 'monitor'
+    exclude group: 'androidx.test', module: 'core'
+    exclude group: 'androidx.tracing', module: 'tracing'
+  }
+  testImplementation files('libs/monitor.jar', 'libs/tracing.jar')
+  testImplementation 'org.robolectric:android-all:14-robolectric-10818077'
+}
+
+def robolectricHome = layout.buildDirectory.dir('robolectric-home').get().asFile
+
+test {
+  useJUnit()
+  systemProperty 'user.home', robolectricHome.absolutePath
+  doFirst { robolectricHome.mkdirs() }
+  maxParallelForks = 1
+  testLogging {
+    events 'passed', 'failed', 'skipped'
+    exceptionFormat 'full'
+  }
+  jvmArgs(
+    '--add-opens=java.base/java.lang=ALL-UNNAMED',
+    '--add-opens=java.base/java.util=ALL-UNNAMED',
+    '--add-opens=java.base/java.io=ALL-UNNAMED',
+    '--add-opens=java.base/java.net=ALL-UNNAMED',
+    '--add-opens=java.base/java.text=ALL-UNNAMED',
+    '--add-opens=java.base/java.nio=ALL-UNNAMED'
+  )
+}

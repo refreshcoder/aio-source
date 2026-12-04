@@ -1,0 +1,110 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/tvbox-hub/tvbox-hub/config/sources.schema.json",
+  "title": "tvbox-hub source configuration",
+  "type": "object",
+  "required": ["sources"],
+  "properties": {
+    "description": { "type": "string" },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "refreshIntervalMinutes": { "type": "integer", "minimum": 1 },
+        "fetchTimeoutMs": { "type": "integer", "minimum": 1000 },
+        "fetchRetries": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "concurrency": { "type": "integer", "minimum": 1, "maximum": 32 },
+        "childConcurrency": { "type": "integer", "minimum": 1, "maximum": 32 },
+        "maxNestedDepth": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "maxChildrenPerMulti": { "type": "integer", "minimum": 1, "maximum": 500 },
+        "maxChildrenPerSource": { "type": "integer", "minimum": 1, "maximum": 5000 },
+        "sourceTimeoutMs": { "type": "integer", "minimum": 5000 },
+        "staleTtlHours": { "type": "integer", "minimum": 1 },
+        "minSitesPerSource": { "type": "integer", "minimum": 1 },
+        "maxSites": { "type": "integer", "minimum": 1 },
+        "maxSitesPerSource": { "type": "integer", "minimum": 1 },
+        "maxParses": { "type": "integer", "minimum": 0 },
+        "maxLives": { "type": "integer", "minimum": 0 },
+        "spiderStrategy": { "enum": ["compatible", "all"] },
+        "aggregationMode": { "enum": ["single", "merged"] },
+        "multiMode": { "enum": ["leaves", "sources"] },
+        "homeSections": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "max": { "type": "integer", "minimum": 1, "maximum": 20 }
+          }
+        },
+        "localToken": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "url": { "type": "string" },
+            "configUrl": { "type": "string" }
+          }
+        },
+        "configCenter": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "name": { "type": "string" },
+            "jar": { "type": "string" },
+            "url": { "type": "string" }
+          }
+        },
+        "credentials": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "file": { "type": "string" },
+            "path": { "type": "string", "pattern": "^[a-z0-9_-]+$" },
+            "token": { "type": "string", "pattern": "^[A-Za-z0-9_-]*$" }
+          }
+        },
+        "historyKeep": { "type": "integer", "minimum": 0, "maximum": 500 },
+        "publishDir": { "type": "string" },
+        "dataDir": { "type": "string" },
+        "publicBaseUrl": { "type": "string" },
+        "allowPrivateHosts": { "type": "boolean" },
+        "logLevel": { "enum": ["debug", "info", "warn", "error", "silent"] },
+        "server": {
+          "type": "object",
+          "properties": {
+            "host": { "type": "string" },
+            "port": { "type": "integer", "minimum": 0, "maximum": 65535 },
+            "adminToken": { "type": "string" },
+            "trustProxy": { "type": "boolean" }
+          }
+        },
+        "breaker": {
+          "type": "object",
+          "properties": {
+            "failureThreshold": { "type": "integer", "minimum": 1 },
+            "cooldownMinutes": { "type": "integer", "minimum": 1 },
+            "maxCooldownMinutes": { "type": "integer", "minimum": 1 }
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,48}$" },
+          "name": { "type": "string", "minLength": 1 },
+          "priority": { "type": "integer", "minimum": 0, "maximum": 10000 },
+          "enabled": { "type": "boolean" },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "urls": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "url": { "type": "string" },
+          "headers": { "type": "object", "additionalProperties": { "type": ["string", "number"] } },
+          "allowCredentials": { "type": "boolean" },
+          "configKey": { "type": "string" },
+          "note": { "type": "string" }
+        },
+        "anyOf": [{ "required": ["urls"] }, { "required": ["url"] }]
+      }
+    }
+  }
+}

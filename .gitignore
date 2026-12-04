@@ -1,0 +1,16 @@
+node_modules/
+data/
+dist/
+.env
+*.log
+.DS_Store
+coverage/
+.tmp/
+demo/.runtime/
+config/credentials.json
+.gradle/
+android-sim/.gradle/
+android-sim/build/
+
+spider/out/
+spider/dex/

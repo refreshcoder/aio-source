@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>网盘 Token 管理 · TVBox Hub</title>
+<style>
+  :root { --bg:#090d14; --panel:#111823; --line:#223042; --text:#edf4ff; --muted:#8c9bb0; --accent:#5b8cff; --green:#52d6a4; --red:#ff7b88; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:radial-gradient(900px 500px at 10% -10%,#18315a55,transparent 60%),var(--bg); color:var(--text); font-family:"PingFang SC","Microsoft YaHei",ui-sans-serif,system-ui,sans-serif; }
+  .wrap { max-width:880px; margin:0 auto; padding:24px 18px 60px; }
+  header { display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+  .logo { width:42px; height:42px; border-radius:12px; background:linear-gradient(135deg,#6f8cff,#9d6cff); display:grid; place-items:center; font-weight:800; }
+  h1 { font-size:20px; margin:0; } .sub { color:var(--muted); font-size:12px; margin-top:3px; }
+  nav { margin-left:auto; display:flex; gap:8px; }
+  nav a { color:var(--muted); border:1px solid var(--line); border-radius:8px; padding:7px 10px; font-size:12px; text-decoration:none; }
+  .card { background:linear-gradient(180deg,#121b28,#0d141e); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:14px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  label { display:block; color:var(--muted); font-size:12px; margin:0 0 5px; }
+  input, textarea { width:100%; background:#080e17; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:10px; font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace; outline:none; }
+  input:focus, textarea:focus { border-color:#3f66a2; }
+  textarea { min-height:260px; resize:vertical; }
+  .hint { color:var(--muted); font-size:12px; line-height:1.7; }
+  .actions { display:flex; align-items:center; gap:10px; margin-top:12px; flex-wrap:wrap; }
+  button { background:#182436; color:var(--text); border:1px solid #2a3d57; border-radius:8px; padding:9px 13px; font-size:12px; cursor:pointer; }
+  button.primary { background:linear-gradient(135deg,#4e7cff,#7a66ff); border-color:transparent; font-weight:650; }
+  button:disabled { opacity:.5; cursor:wait; }
+  .status { font-size:12px; margin-left:auto; }
+  .ok { color:var(--green); } .bad { color:var(--red); }
+  .warn { border-left:2px solid #66502a; color:#f4bd63; padding-left:9px; font-size:12px; line-height:1.7; }
+  @media (max-width:640px) { .grid { grid-template-columns:1fr; } .wrap { padding:16px 12px 40px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">TV</div>
+    <div><h1>网盘 Token 管理</h1><div class="sub">集中维护一份凭证；所有已映射的网盘站点共用</div></div>
+    <nav><a href="/console">控制台</a><a href="/">状态</a></nav>
+  </header>
+
+  <div class="card">
+    <div class="hint">
+      这里是聚合器的凭证源。保存后服务端会写入 <code>config/credentials.json</code>；
+      <code>/credential/&lt;secret&gt;/token.json</code> 会立即返回新内容，无需重启。
+      只填写自己的账号；不要把此页面地址发到公开群。
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="grid">
+      <div><label>夸克 Cookie（quark_cookie）</label><input id="quark" autocomplete="off" spellcheck="false"></div>
+      <div><label>UC Cookie（uc_cookie）</label><input id="uc" autocomplete="off" spellcheck="false"></div>
+      <div><label>115 Cookie（pan115_cookie）</label><input id="p115" autocomplete="off" spellcheck="false"></div>
+      <div><label>阿里 token（token）</label><input id="ali" autocomplete="off" spellcheck="false"></div>
+      <div><label>阿里 open_token（open_token）</label><input id="aliopen" autocomplete="off" spellcheck="false"></div>
+      <div><label>代理（proxy，可空）</label><input id="proxy" autocomplete="off" spellcheck="false"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <label for="raw">完整 token.json（可直接编辑；以这里为准）</label>
+    <textarea id="raw" spellcheck="false"></textarea>
+    <div class="actions">
+      <button class="primary" id="save">保存</button>
+      <button id="reload">重新读取</button>
+      <span class="status" id="status"></span>
+    </div>
+    <div class="warn" style="margin-top:12px">
+      保存后，部分 Spider 会缓存 token 到内存；如果播放仍提示未登录，请在影视仓里重载配置或重启客户端。
+    </div>
+  </div>
+</div>
+<script>
+const token = decodeURIComponent(location.pathname.split('/').filter(Boolean).pop() || '');
+const $ = (id) => document.getElementById(id);
+let original = {};
+
+function setStatus(text, ok) {
+  const el = $('status');
+  el.textContent = text || '';
+  el.className = `status ${ok ? 'ok' : 'bad'}`;
+}
+
+function applyFields(data) {
+  $('quark').value = data.quark_cookie || '';
+  $('uc').value = data.uc_cookie || '';
+  $('p115').value = data.pan115_cookie || '';
+  $('ali').value = data.token || '';
+  $('aliopen').value = data.open_token || '';
+  $('proxy').value = data.proxy || '';
+}
+
+function fillRaw(data) {
+  $('raw').value = JSON.stringify(data, null, 2);
+}
+
+async function load() {
+  setStatus('读取中…', true);
+  try {
+    const res = await fetch(`/api/credentials?token=${encodeURIComponent(token)}`, { cache: 'no-store' });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+    original = data.credentials || {};
+    applyFields(original);
+    fillRaw(original);
+    setStatus(`已读取 ${Object.keys(original).length} 个字段`, true);
+  } catch (error) {
+    setStatus(`读取失败：${error.message}`, false);
+  }
+}
+
+async function save() {
+  let data;
+  try {
+    data = JSON.parse($('raw').value || '{}');
+    if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('必须是 JSON 对象');
+  } catch (error) {
+    setStatus(`JSON 不合法：${error.message}`, false);
+    return;
+  }
+  // 快捷字段覆盖 raw 中的同名值
+  data.quark_cookie = $('quark').value.trim();
+  data.uc_cookie = $('uc').value.trim();
+  data.pan115_cookie = $('p115').value.trim();
+  data.token = $('ali').value.trim();
+  data.open_token = $('aliopen').value.trim();
+  data.proxy = $('proxy').value.trim();
+  $('save').disabled = true;
+  setStatus('保存中…', true);
+  try {
+    const res = await fetch('/api/credentials', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ token, credentials: data }),
+    });
+    const out = await res.json();
+    if (!res.ok) throw new Error(out.error || `HTTP ${res.status}`);
+    original = data;
+    fillRaw(data);
+    setStatus('已保存；新请求会读取新 token', true);
+  } catch (error) {
+    setStatus(`保存失败：${error.message}`, false);
+  } finally {
+    $('save').disabled = false;
+  }
+}
+
+$('save').addEventListener('click', save);
+$('reload').addEventListener('click', load);
+load();
+</script>
+</body>
+</html>
