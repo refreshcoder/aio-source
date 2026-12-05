@@ -1,0 +1,1048 @@
+{
+  "schemaVersion": 1,
+  "generator": "tvbox-hub",
+  "version": "0.1.0",
+  "buildId": "30307719cf",
+  "generatedAt": "2026-12-05T16:41:46.348Z",
+  "contentHash": "8134abafa91432b3e878e1a021effbb26048e715b8423b9e67719f8f0db31191",
+  "payloadHash": "96d43dd5a3010042b5fddcdbf6200891f153d04d626d3e772f70a054d3b9f399",
+  "changed": true,
+  "mode": "single",
+  "selected": {
+    "sourceId": "gaotian",
+    "sourceName": "高天流云",
+    "partName": "高天流云",
+    "url": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/js.json",
+    "priority": 130,
+    "sites": 297,
+    "spider": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/jar/pg.jar",
+    "stale": false
+  },
+  "totals": {
+    "sources": 42,
+    "healthy": 39,
+    "degraded": 2,
+    "failed": 1,
+    "unknown": 0,
+    "mode": "single",
+    "multiMode": "leaves",
+    "sites": 297,
+    "availableSites": 3648,
+    "leaves": 48,
+    "homeSections": 6,
+    "parses": 11,
+    "lives": 2,
+    "excludedBySpider": 0,
+    "duplicatesDropped": 0,
+    "staleSources": []
+  },
+  "spider": {
+    "strategy": "single",
+    "chosen": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/jar/pg.jar",
+    "group": "raw.githubusercontent.com/gaotianliuyun/gao/master/jar/pg.jar",
+    "groups": [
+      {
+        "id": "gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/jar/pg.jar",
+        "spider": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/jar/pg.jar;md5;dffec63fb83a2b31b8606bd4bf6bead9",
+        "sites": 297,
+        "dependentSites": 71,
+        "chosen": false,
+        "sources": [
+          "tinghao"
+        ]
+      },
+      {
+        "id": "raw.githubusercontent.com/gaotianliuyun/gao/master/jar/pg.jar",
+        "spider": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/jar/pg.jar;md5;dffec63fb83a2b31b8606bd4bf6bead9",
+        "sites": 297,
+        "dependentSites": 71,
+        "chosen": true,
+        "sources": [
+          "gaotian"
+        ]
+      },
+      {
+        "id": "oss4liview.moji.com/thd_file/2026/12/05/a05377bbe4c01194334e5c49c462436b.jpg",
+        "spider": "http://oss4liview.moji.com/thd_file/2026/12/05/a05377bbe4c01194334e5c49c462436b.jpg;md5;0685987f8e4761ac543ab6365cdcf11a",
+        "sites": 294,
+        "dependentSites": 294,
+        "chosen": false,
+        "sources": [
+          "jwh-2deb7db8",
+          "jwh-9900cbf9",
+          "wangerxiao"
+        ]
+      },
+      {
+        "id": "jiekou.netlify.app/svip.jar",
+        "spider": "https://jiekou.netlify.app/svip.jar",
+        "sites": 244,
+        "dependentSites": 134,
+        "chosen": false,
+        "sources": [
+          "jiekou"
+        ]
+      },
+      {
+        "id": "raw.liucn.cc/box/fty.jar",
+        "spider": "https://raw.liucn.cc/box/fty.jar;md5;3d161697458ecbcd2651a749db761ba1",
+        "sites": 228,
+        "dependentSites": 165,
+        "chosen": false,
+        "sources": [
+          "laoliubei"
+        ]
+      },
+      {
+        "id": "gitee.com/baohe2025/bh/raw/master/spider.jar",
+        "spider": "https://gitee.com/baohe2025/bh/raw/master/spider.jar",
+        "sites": 179,
+        "dependentSites": 140,
+        "chosen": false,
+        "sources": [
+          "jwh-6fe13933"
+        ]
+      },
+      {
+        "id": "raw.githubusercontent.com/yw88075/tvbox/main/hechengchaxiu.jar",
+        "spider": "https://raw.githubusercontent.com/yw88075/tvbox/main/HeChengChaXiu.jar",
+        "sites": 151,
+        "dependentSites": 96,
+        "chosen": false,
+        "sources": [
+          "yw"
+        ]
+      },
+      {
+        "id": "www.cttv.vip/ys/jar/ctyl.jar",
+        "spider": "https://www.cttv.vip/ys/jar/ctyl.jar",
+        "sites": 125,
+        "dependentSites": 78,
+        "chosen": false,
+        "sources": [
+          "cttv"
+        ]
+      },
+      {
+        "id": "szyyds.cn/tv/x.jpg",
+        "spider": "https://szyyds.cn/tv/x.jpg;md5;4ce29ce27eeff6a73a230dd92d98ba0c",
+        "sites": 122,
+        "dependentSites": 80,
+        "chosen": false,
+        "sources": [
+          "tinghao",
+          "xhztv-dc"
+        ]
+      },
+      {
+        "id": "150.158.52.248/tgyg/spider.jar",
+        "spider": "http://150.158.52.248/tgyg/spider.jar",
+        "sites": 120,
+        "dependentSites": 114,
+        "chosen": false,
+        "sources": [
+          "bbm"
+        ]
+      },
+      {
+        "id": "xhztv.top/xhz/yoursmile.jar",
+        "spider": "http://xhztv.top/xhz/Yoursmile.jar;md5;69DADB9A99A618EA9E2F4E2B92968E41",
+        "sites": 108,
+        "dependentSites": 100,
+        "chosen": false,
+        "sources": [
+          "xhztv-dc",
+          "xiaohezi"
+        ]
+      },
+      {
+        "id": "gitlab.com/lzc1021lzc/hjfggzs.hjys/-/raw/main/qrh/mew/spider__1_.jar",
+        "spider": "https://gitlab.com/lzc1021lzc/hjfggzs.hjys/-/raw/main/qrh/mew/spider__1_.jar;md5;d1fa24b46f218f455bc3f4b948fd457e",
+        "sites": 105,
+        "dependentSites": 66,
+        "chosen": false,
+        "sources": [
+          "jwh-89f3c03e"
+        ]
+      },
+      {
+        "id": "jihulab.com/yoursmile66/tvbox/-/raw/main/yoursmile.jar",
+        "spider": "https://jihulab.com/yoursmile66/TVBox/-/raw/main/Yoursmile.jar;md5;2fe20a9210f68dec7863a0b31a2b85d4",
+        "sites": 100,
+        "dependentSites": 99,
+        "chosen": false,
+        "sources": [
+          "jwh-20553160"
+        ]
+      },
+      {
+        "id": "ztha.top/tvbox/ztha.jar",
+        "spider": "https://ztha.top/TVBox/ztha.jar;md5;fa149671d3bfb3a718b98c77f47cef45",
+        "sites": 96,
+        "dependentSites": 90,
+        "chosen": false,
+        "sources": [
+          "thdjk",
+          "tinghao"
+        ]
+      },
+      {
+        "id": "files.zohopublic.com.cn/public/workdrive-public/download/gd5ic01b6d4922692401eac6018178d033d06",
+        "spider": "https://files.zohopublic.com.cn/public/workdrive-public/download/gd5ic01b6d4922692401eac6018178d033d06",
+        "sites": 94,
+        "dependentSites": 74,
+        "chosen": false,
+        "sources": [
+          "jwh-ae850d14",
+          "xhztv-dc"
+        ]
+      },
+      {
+        "id": "clun.top/jar/xs.jar",
+        "spider": "https://clun.top/jar/xs.jar",
+        "sites": 93,
+        "dependentSites": 20,
+        "chosen": false,
+        "sources": [
+          "clun"
+        ]
+      },
+      {
+        "id": "nos.netease.com/vcloud-statistic/nrtc/88d66077-6094-417f-9ed5-0d838d489389.png",
+        "spider": "https://nos.netease.com/vcloud-statistic/nrtc/88d66077-6094-417f-9ed5-0d838d489389.png;md5;3e4d620625267af60d6c19f03c953a74",
+        "sites": 86,
+        "dependentSites": 86,
+        "chosen": false,
+        "sources": [
+          "jwh-a47397e2"
+        ]
+      },
+      {
+        "id": "bitbucket.org/guot55/ygbh/raw/main/pro/jar/vox.jar",
+        "spider": "https://bitbucket.org/guot55/ygbh/raw/main/pro/jar/vox.jar",
+        "sites": 76,
+        "dependentSites": 56,
+        "chosen": false,
+        "sources": [
+          "bh"
+        ]
+      },
+      {
+        "id": "7337.kstore.vip/xw/kjtw.jar",
+        "spider": "https://7337.kstore.vip/xw/kjtw.jar",
+        "sites": 74,
+        "dependentSites": 52,
+        "chosen": false,
+        "sources": [
+          "jwh-400992d0"
+        ]
+      },
+      {
+        "id": "home.jundie.top:81/jar/top98_1.jar",
+        "spider": "http://home.jundie.top:81/jar/top98_1.jar",
+        "sites": 72,
+        "dependentSites": 66,
+        "chosen": false,
+        "sources": [
+          "jwh-da03bfce",
+          "tinghao",
+          "xhztv-dc"
+        ]
+      },
+      {
+        "id": "gh-proxy.com/raw.githubusercontent.com/candymuj/resourceinterface/main/tvbox/candymuj.jar",
+        "spider": "https://gh-proxy.com/raw.githubusercontent.com/CandyMuj/ResourceInterface/main/TVBox/candymuj.jar;md5;ec8ab1bcb078290e4f5a0d1449393a69",
+        "sites": 64,
+        "dependentSites": 39,
+        "chosen": false,
+        "sources": [
+          "noimank"
+        ]
+      },
+      {
+        "id": "jihulab.com/jyqhkd1/kai/-/raw/main/pandaq240225.jar",
+        "spider": "https://jihulab.com/jyqhkd1/kai/-/raw/main/PandaQ240225.jar;md5;16f19e614cdf7c9f9b16771d571f1894",
+        "sites": 63,
+        "dependentSites": 47,
+        "chosen": false,
+        "sources": [
+          "jwh-60078f87"
+        ]
+      },
+      {
+        "id": "fs-im-kefu.7moor-fs1.com/29397395/4d2c3f00-7d4c-11e5-af15-41bf63ae4ea0/1707044072121/fan.txt",
+        "spider": "https://fs-im-kefu.7moor-fs1.com/29397395/4d2c3f00-7d4c-11e5-af15-41bf63ae4ea0/1707044072121/fan.txt;md5;c3e8c08b4cd6f7fd0f868ea48dd42cb2",
+        "sites": 53,
+        "dependentSites": 39,
+        "chosen": false,
+        "sources": [
+          "4k"
+        ]
+      },
+      {
+        "id": "mpimg.cn/down.php/6924958454b48fa15d9f8b290a31f473.jar",
+        "spider": "https://mpimg.cn/down.php/6924958454b48fa15d9f8b290a31f473.jar",
+        "sites": 52,
+        "dependentSites": 2,
+        "chosen": false,
+        "sources": [
+          "x4"
+        ]
+      },
+      {
+        "id": "jihulab.com/clear1/yingmi/-/raw/main/jar/fan.jar",
+        "spider": "https://jihulab.com/clear1/yingmi/-/raw/main/jar/fan.jar",
+        "sites": 50,
+        "dependentSites": 14,
+        "chosen": false,
+        "sources": [
+          "jwh-74144ea8",
+          "xhztv-dc"
+        ]
+      },
+      {
+        "id": "raw.githubusercontent.com/xyq254245/xyqonlinerule/main/custom_spider.jar",
+        "spider": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/custom_spider.jar;md5;eed040a6247f375adbff7ec181f8e0d6",
+        "sites": 48,
+        "dependentSites": 39,
+        "chosen": false,
+        "sources": [
+          "xyq"
+        ]
+      },
+      {
+        "id": "11405.kstore.space/xiaye/nm/nm.jar",
+        "spider": "https://11405.kstore.space/xiaye/nm/nm.jar",
+        "sites": 43,
+        "dependentSites": 28,
+        "chosen": false,
+        "sources": [
+          "xiaye"
+        ]
+      },
+      {
+        "id": "w.junce.dpdns.org/pandaq261201.png",
+        "spider": "http://w.junce.dpdns.org/pandaQ261201.png;md5;5c98ab9adb1c5ae8aecc03749fc007fb",
+        "sites": 41,
+        "dependentSites": 40,
+        "chosen": false,
+        "sources": [
+          "jwh-12befabf"
+        ]
+      },
+      {
+        "id": "img2.gelonghui.com/library/3f9b9-de4a5d2c-7fea-4d70-8a85-79be6c379621.png",
+        "spider": "https://img2.gelonghui.com/library/3f9b9-de4a5d2c-7fea-4d70-8a85-79be6c379621.png;md5;3f9b9cac793a3e9b818131c8a7208800",
+        "sites": 40,
+        "dependentSites": 39,
+        "chosen": false,
+        "sources": [
+          "feimao"
+        ]
+      },
+      {
+        "id": "zhangqun1818.serv00.net/zq/pro.jar",
+        "spider": "http://zhangqun1818.serv00.net/zq/pro.jar?md5=007dddc1aedbbe022544d0fa13d11c92",
+        "sites": 38,
+        "dependentSites": 12,
+        "chosen": false,
+        "sources": [
+          "jwh-75795525",
+          "jwh-cef07a33"
+        ]
+      },
+      {
+        "id": "gh-proxy.com/raw.githubusercontent.com//gaotianliuyun/gao/master/jar/custom_spider.jar",
+        "spider": "https://gh-proxy.com/raw.githubusercontent.com//gaotianliuyun/gao/master/jar/custom_spider.jar;md5;41c87635d7592069884a5dafa12acabe",
+        "sites": 33,
+        "dependentSites": 26,
+        "chosen": false,
+        "sources": [
+          "jwh-9955aecf"
+        ]
+      },
+      {
+        "id": "jihulab.com/ymz1231/jar/-/raw/main/bili.jar",
+        "spider": "https://jihulab.com/ymz1231/jar/-/raw/main/Bili.jar",
+        "sites": 30,
+        "dependentSites": 26,
+        "chosen": false,
+        "sources": [
+          "jwh-1e08a184"
+        ]
+      },
+      {
+        "id": "lz.qaiu.top/parser",
+        "spider": "https://lz.qaiu.top/parser?url=https://souluoshou.lanzouc.com/ijHi64f1682h;md5;afdc4c6a9d641217e6f832abed9fbc3f",
+        "sites": 29,
+        "dependentSites": 29,
+        "chosen": false,
+        "sources": [
+          "jwh-4b971730"
+        ]
+      },
+      {
+        "id": "jihulab.com/jyqhkd/kd/-/raw/main/fan.txt",
+        "spider": "https://jihulab.com/jyqhkd/kd/-/raw/main/fan.txt;md5;5543dae038ce2248e7759e9cbca295b9",
+        "sites": 28,
+        "dependentSites": 27,
+        "chosen": false,
+        "sources": [
+          "kai"
+        ]
+      },
+      {
+        "id": "gh-proxy.com/raw.githubusercontent.com/zhoujck/config/main/jar/wuao.txt",
+        "spider": "https://gh-proxy.com/raw.githubusercontent.com/zhoujck/config/main/jar/wuao.txt;md5;3e4d620625267af60d6c19f03c953a74",
+        "sites": 26,
+        "dependentSites": 23,
+        "chosen": false,
+        "sources": [
+          "jwh-ac345d16"
+        ]
+      },
+      {
+        "id": "gh-proxy.com/raw.githubusercontent.com/lubin776/0/refs/heads/main/5/lib/b.jar",
+        "spider": "https://gh-proxy.com/raw.githubusercontent.com/lubin776/0/refs/heads/main/5/lib/b.jar",
+        "sites": 25,
+        "dependentSites": 24,
+        "chosen": false,
+        "sources": [
+          "jwh-9fe0922d"
+        ]
+      },
+      {
+        "id": "47.96.82.41:5188/svip/svip.jar",
+        "spider": "http://47.96.82.41:5188/svip/svip.jar",
+        "sites": 18,
+        "dependentSites": 10,
+        "chosen": false,
+        "sources": [
+          "jwh-eaafbcce"
+        ]
+      },
+      {
+        "id": "bhdc/%e5%ae%9d%e7%9b%92/spider.jar",
+        "spider": "assets://bhdc/%E5%AE%9D%E7%9B%92/spider.jar",
+        "sites": 6,
+        "dependentSites": 6,
+        "chosen": false,
+        "sources": [
+          "jwh-339e227e"
+        ]
+      }
+    ]
+  },
+  "files": {
+    "sources/feimao.json": {
+      "sha256": "801fb1b11c6ccf7aacc7463b5e248561c7345a852544e957e11b806b440b4f5f",
+      "bytes": 12490
+    },
+    "sources/laoliubei.json": {
+      "sha256": "67dfd482af9c64b3e7a8409ddf2deb7321ff7bfd645316f77dbc8a63d5ba6a28",
+      "bytes": 57768
+    },
+    "sources/wangerxiao.json": {
+      "sha256": "a47b42d93593f321f95780d1709d2771a811e56e18bf56fcffe3a4fb12004684",
+      "bytes": 18352
+    },
+    "sources/4k.json": {
+      "sha256": "7183d5bdd6416dcd7e5ecdee4427db00d688d278605f2b80581bcef089480475",
+      "bytes": 19675
+    },
+    "sources/xiaohezi.json": {
+      "sha256": "f257db311066dbd9ca8a434a81060c7de121c15d903cac56bdd750d2e2c66e84",
+      "bytes": 19310
+    },
+    "sources/tinghao/part-4c72-1-4c72.json": {
+      "sha256": "ccd5cc534105685b6a1c8312d1c688e97e6a47e39854c30e7dd7e7a1fb683673",
+      "bytes": 11646
+    },
+    "sources/tinghao/part-60a7-2-60a7.json": {
+      "sha256": "0e197497743227b04c070ed9dd0515f4e76b9f1a9f0c02e1252a07e651c3e6eb",
+      "bytes": 24056
+    },
+    "sources/tinghao/part-49ae-3-49ae.json": {
+      "sha256": "7205fcaea48f7a0e26837db592929a9e4ea7a1049089495e998da1a142a85a79",
+      "bytes": 12228
+    },
+    "sources/tinghao/part-62d0-4-62d0.json": {
+      "sha256": "4cc6434d48926851ba07863d7511f0e976167e7a31e7b0563f0c744a2bdb0ee8",
+      "bytes": 90693
+    },
+    "sources/tinghao.json": {
+      "sha256": "f4ac568637aa5106c585e2313f0f2bd6df80805c0d2c6e9f95926fc86db7d159",
+      "bytes": 570
+    },
+    "sources/gaotian.json": {
+      "sha256": "1488e192b769cfbff897706a44190676ea19544b011123f6aa247cd89790f107",
+      "bytes": 81081
+    },
+    "sources/jiekou.json": {
+      "sha256": "c68278e9d3255d606eb19fc9905714c6c750153ec6ff6aad3b6eb6bbead09d75",
+      "bytes": 62720
+    },
+    "sources/yw.json": {
+      "sha256": "0073b07f5c9c08438dfb066edfd24d0541557a1f93effef15018e8f6d8b9c66c",
+      "bytes": 45888
+    },
+    "sources/bbm.json": {
+      "sha256": "0d2a184f3b828dbe11140cf45d96af4fe35e34baf27e7cec09d6e203e035622d",
+      "bytes": 30723
+    },
+    "sources/clun.json": {
+      "sha256": "547a049734b4855e069632f883ccdaffd194c6d9f5f4c54d9af9f762b6f36f82",
+      "bytes": 24655
+    },
+    "sources/bh.json": {
+      "sha256": "2ca26c2f9e9f524f7683709cd59b1d94bdf7378b4e8dffd14385643368376152",
+      "bytes": 17029
+    },
+    "sources/noimank.json": {
+      "sha256": "344ad34a744bbeed29b0d2bbdec2fdfb7982992c8be29233ac2196fd72086299",
+      "bytes": 19686
+    },
+    "sources/x4.json": {
+      "sha256": "8c17c34ae61f1afe2bd749a28a74944adf06b6d4ca7390a08847c597e870dc6c",
+      "bytes": 34796
+    },
+    "sources/cttv.json": {
+      "sha256": "696e61ea83f803e6c1409923c7e97c1a0f4e85bd0f608ce434fc368cdf95d43b",
+      "bytes": 30220
+    },
+    "sources/xyq.json": {
+      "sha256": "21b7953d31f05824f11fd35cbcffe2ddab700fc1e317d15e0786d0748286a08f",
+      "bytes": 21412
+    },
+    "sources/thdjk.json": {
+      "sha256": "7fa19ef410512170862da7bb0ba3f2b8e0dbffe0e68c08066d85cbe8d4b96ea1",
+      "bytes": 11646
+    },
+    "sources/xiaye.json": {
+      "sha256": "494f8c4a12d1d6179e93913b55c90250805cbd38d00041d6c97c29f5eed1fca0",
+      "bytes": 14529
+    },
+    "sources/kai.json": {
+      "sha256": "65da3f0f4d34ba8b54945fe6384d85b316b3c45c08ea69b93bf3d356a2a1d782",
+      "bytes": 15789
+    },
+    "sources/xhztv-dc/part-3575-1-3575.json": {
+      "sha256": "42b3e3baafe7869b82cc14f8e01c6c34bb4bea959e8bfaf7c47bbb20abd233e1",
+      "bytes": 19346
+    },
+    "sources/xhztv-dc/part-61c8-2-61c8.json": {
+      "sha256": "aec2d60a15780b56f3c4798ad449fa0ad2b5fecff3203ab7e4b93613723fc47b",
+      "bytes": 12210
+    },
+    "sources/xhztv-dc/part-9b02-3-9b02.json": {
+      "sha256": "46283b8fc7a4442c4c3f0bbaa807388cb7c337b91a0b166bb76e8e7c02bf6e66",
+      "bytes": 7006
+    },
+    "sources/xhztv-dc/part-00a4-4-00a4.json": {
+      "sha256": "4dcd213bccaa1bc3f9844c13785d496e63c3fa854156f9511362b2297277280d",
+      "bytes": 24038
+    },
+    "sources/xhztv-dc/dxawi-5-e437.json": {
+      "sha256": "6edf15031eb4b23b75fbdbbaa8db693f05d1cdd66068ff3a7add2b0df462f73d",
+      "bytes": 10320
+    },
+    "sources/xhztv-dc.json": {
+      "sha256": "b381ea6b3f7eb28b94fea6d872f4a346ad649c02656585316d81a174024e3796",
+      "bytes": 686
+    },
+    "sources/jwh-6fe13933.json": {
+      "sha256": "24bb991463d5b1f15e3273b8d5ff697eeb81ca476603c5c90306f4696f60fef5",
+      "bytes": 38412
+    },
+    "sources/jwh-89f3c03e.json": {
+      "sha256": "0f2f55ea834b0a270d5064c53cbd17a93e843434c395020e15143e0abd4ff894",
+      "bytes": 32951
+    },
+    "sources/jwh-20553160.json": {
+      "sha256": "d66a4c5c5b69eaa273bdd1023a8a5ddc25ea998db558a00cacba53eec9441068",
+      "bytes": 34932
+    },
+    "sources/jwh-2deb7db8.json": {
+      "sha256": "526d46b920ce1508178234ce0fdb6bbe57d0d2a39a40f5342fbdf2c3703ebe91",
+      "bytes": 18388
+    },
+    "sources/jwh-9900cbf9.json": {
+      "sha256": "16e853984643ccc181a983b3c8b2826013d6f5e16931735b92dd10c3898763c8",
+      "bytes": 18370
+    },
+    "sources/jwh-a47397e2.json": {
+      "sha256": "343a3c974ef48f10c5b74c343d3ecceafa73b7723c088dba03962b648eee88f5",
+      "bytes": 14921
+    },
+    "sources/jwh-400992d0.json": {
+      "sha256": "533cd97e1bb05827f9c3fc0892e34dc2dca293f15fb0bdbb8ad3dc78f9974608",
+      "bytes": 23901
+    },
+    "sources/jwh-60078f87.json": {
+      "sha256": "328cd1ba6e6022fc8ae19bb23141e9ece4b6b5fcd54b981f083f50501da058cc",
+      "bytes": 15878
+    },
+    "sources/jwh-ae850d14.json": {
+      "sha256": "0b6689bc187956b220d784e3af24451ad523f0282f593ef09c885fd734bbd012",
+      "bytes": 10353
+    },
+    "sources/jwh-12befabf.json": {
+      "sha256": "59328812874085b49f84176ca42f1a0cb20cda35412c196fc9ae9951f8f32b0b",
+      "bytes": 12817
+    },
+    "sources/jwh-9955aecf.json": {
+      "sha256": "d391478b31d0590d8ff2ee8340661b5a863871046368abbe7aeac06c5226348b",
+      "bytes": 6866
+    },
+    "sources/jwh-1e08a184.json": {
+      "sha256": "466c2af3eadb757c6e4ffec7b71c7f1ac51fbd6c3ec7583eb4456e50e312012f",
+      "bytes": 16960
+    },
+    "sources/jwh-4b971730.json": {
+      "sha256": "e0b15a853691eeea9572588777e98841c735233670e9c1e4905b25d4c0d20685",
+      "bytes": 11381
+    },
+    "sources/jwh-ac345d16.json": {
+      "sha256": "1a2053e23d4ea562291a771d99e0914c28845339bc0ccb952344db0c84a5e14c",
+      "bytes": 7011
+    },
+    "sources/jwh-74144ea8.json": {
+      "sha256": "8df68de5ed09f869647d4b82db9e4580ce572ab6f1022f56c09dd86136238531",
+      "bytes": 6952
+    },
+    "sources/jwh-9fe0922d.json": {
+      "sha256": "886f8cfdb76ba0a371b6ed2e439424dd4a723b4dfd48ec86500e193f53f9291e",
+      "bytes": 16815
+    },
+    "sources/jwh-da03bfce.json": {
+      "sha256": "80e08ab0b5ee99bef27c4e275fe6c04d8ad407e6e396a744474939420fc54514",
+      "bytes": 12192
+    },
+    "sources/jwh-75795525.json": {
+      "sha256": "47da015eb7219c281bc39d7370b4d78b7c5b05144d74ce1943a2e88981ebc0b5",
+      "bytes": 6445
+    },
+    "sources/jwh-cef07a33.json": {
+      "sha256": "52d3016846a7e5a6828e380dc81398b48f2c6b10893474fd73dbcad963b97b6c",
+      "bytes": 6460
+    },
+    "sources/jwh-eaafbcce.json": {
+      "sha256": "da3d1298a336e89cb4133de087d57f8f07f4ea9604e1be1c1b6de61ed69bb039",
+      "bytes": 13783
+    },
+    "sources/jwh-339e227e.json": {
+      "sha256": "7c71ed078245915131526ab08a98a5b062c971b9055b7ca36e8fcc4c46249a92",
+      "bytes": 5334
+    },
+    "profiles/all.json": {
+      "sha256": "82ca278307a37cf1c7647784a3671959e4ba684935f4b63f890aade3f6538d3b",
+      "bytes": 6251
+    },
+    "profiles/stable.json": {
+      "sha256": "4ddb255b1ce7f88664bad9ac341f9c530437655f725ab601404244e69dbbb772",
+      "bytes": 1087
+    },
+    "profiles/4k.json": {
+      "sha256": "be9e2a766cbee792dfaad08b681bc158d7d118fd9eef97c373c6728b8b063af6",
+      "bytes": 244
+    },
+    "profiles/cloud.json": {
+      "sha256": "f31f145b66f900f1f10a3de8cd16e58250b3dab0624fb4fc677ab49b29cc25f3",
+      "bytes": 131
+    },
+    "profiles/fast.json": {
+      "sha256": "64a6dd8255822a0ac8362a76ac8eba7c5ec1f5f5ff336bd9536ec9dff0df4734",
+      "bytes": 1325
+    },
+    "profiles/index.json": {
+      "sha256": "27c9b3b81b47978ff32d40b47c150f591cabfd3b72dc190b85550322a667954d",
+      "bytes": 1090
+    },
+    "hub.jar": {
+      "sha256": "a26cde4754d67f4aea99d0e1fa666ff4d243c3b4b1831ec6dbf6d52396790c7d",
+      "bytes": 9785
+    },
+    "hub-a26cde47.jar": {
+      "sha256": "a26cde4754d67f4aea99d0e1fa666ff4d243c3b4b1831ec6dbf6d52396790c7d",
+      "bytes": 9785
+    },
+    "multi.json": {
+      "sha256": "b8d1362d086881add040411e37c75e66092de6a99a11362a3175e74d6a9f3336",
+      "bytes": 6714
+    },
+    "tree.json": {
+      "sha256": "3726904a0c5addac885d8975899ad356e0bb36eb234c5378530ef77bb04451b1",
+      "bytes": 66841
+    },
+    "home.json": {
+      "sha256": "e830b76b988b0857976c80474c4daaefd1ea058d3f4fe96f2b708c29491abc90",
+      "bytes": 8812
+    },
+    "tvbox.json": {
+      "sha256": "71a07100ec2cd929509c7139aff0e0b269e3caa404963ad6d66cf47aa3317614",
+      "bytes": 82559
+    },
+    "tvbox.pretty.json": {
+      "sha256": "4d7f7e289e55991b9cd04483547f3f942207fe2f6f04a434e66cecd5f67f3ab7",
+      "bytes": 106286
+    },
+    "status.json": {
+      "sha256": "430bc549d7ef51b23ed963f036e9683e46ae7cfb2245741fd32ecee1363ead4a",
+      "bytes": 28056
+    },
+    "badge.json": {
+      "sha256": "c8e6dbcbfbc8f2bf709c51dde012bc0fd578df2057433778883446dbd9429e17",
+      "bytes": 94
+    },
+    ".nojekyll": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "index/30307719cf.json": {
+      "sha256": "71a07100ec2cd929509c7139aff0e0b269e3caa404963ad6d66cf47aa3317614",
+      "bytes": 82559
+    },
+    "history/20261205T164146Z-30307719cf.json": {
+      "sha256": "71a07100ec2cd929509c7139aff0e0b269e3caa404963ad6d66cf47aa3317614",
+      "bytes": 82559
+    }
+  },
+  "sources": [
+    {
+      "id": "feimao",
+      "name": "肥猫",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 40,
+      "parts": 1
+    },
+    {
+      "id": "laoliubei",
+      "name": "老刘备",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 228,
+      "parts": 1
+    },
+    {
+      "id": "wangerxiao",
+      "name": "王二小",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 98,
+      "parts": 1
+    },
+    {
+      "id": "4k",
+      "name": "4K小盒子",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 53,
+      "parts": 1
+    },
+    {
+      "id": "xiaohezi",
+      "name": "小盒子",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 54,
+      "parts": 1
+    },
+    {
+      "id": "tinghao",
+      "name": "挺好分享多仓",
+      "enabled": true,
+      "status": "degraded",
+      "sites": 430,
+      "parts": 4
+    },
+    {
+      "id": "gaotian",
+      "name": "高天流云",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 297,
+      "parts": 1
+    },
+    {
+      "id": "jiekou",
+      "name": "拾光趣乐屋",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 244,
+      "parts": 1
+    },
+    {
+      "id": "yw",
+      "name": "心魔在线",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 151,
+      "parts": 1
+    },
+    {
+      "id": "bbm",
+      "name": "幸福年年",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 120,
+      "parts": 1
+    },
+    {
+      "id": "clun",
+      "name": "Clun在线",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 93,
+      "parts": 1
+    },
+    {
+      "id": "bh",
+      "name": "宝盒备用",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 76,
+      "parts": 1
+    },
+    {
+      "id": "noimank",
+      "name": "CandyMu",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 64,
+      "parts": 1
+    },
+    {
+      "id": "x4",
+      "name": "X4菠菜园",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 52,
+      "parts": 1
+    },
+    {
+      "id": "cttv",
+      "name": "刺桐娱乐",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 125,
+      "parts": 1
+    },
+    {
+      "id": "xyq",
+      "name": "香雅晴线",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 48,
+      "parts": 1
+    },
+    {
+      "id": "thdjk",
+      "name": "挺好分享单仓",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 48,
+      "parts": 1
+    },
+    {
+      "id": "xiaye",
+      "name": "夏夏影视",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 43,
+      "parts": 1
+    },
+    {
+      "id": "kai",
+      "name": "机缘巧盒凯弟",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 28,
+      "parts": 1
+    },
+    {
+      "id": "xhztv-dc",
+      "name": "小盒子多仓",
+      "enabled": true,
+      "status": "degraded",
+      "sites": 211,
+      "parts": 5
+    },
+    {
+      "id": "jwh-6fe13933",
+      "name": "月光宝盒1",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 179,
+      "parts": 1
+    },
+    {
+      "id": "jwh-89f3c03e",
+      "name": "黄金在线",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 105,
+      "parts": 1
+    },
+    {
+      "id": "jwh-20553160",
+      "name": "南风线路",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 100,
+      "parts": 1
+    },
+    {
+      "id": "jwh-2deb7db8",
+      "name": "王二小备用",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 98,
+      "parts": 1
+    },
+    {
+      "id": "jwh-9900cbf9",
+      "name": "牛二线路",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 98,
+      "parts": 1
+    },
+    {
+      "id": "jwh-a47397e2",
+      "name": "嗷呜2线",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 86,
+      "parts": 1
+    },
+    {
+      "id": "jwh-400992d0",
+      "name": "星微Vip",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 74,
+      "parts": 1
+    },
+    {
+      "id": "jwh-60078f87",
+      "name": "机缘巧盒凯弟",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 63,
+      "parts": 1
+    },
+    {
+      "id": "jwh-108118ef",
+      "name": "饭太硬3",
+      "enabled": true,
+      "status": "failed",
+      "sites": 0,
+      "parts": 0
+    },
+    {
+      "id": "jwh-ae850d14",
+      "name": "ray",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 47,
+      "parts": 1
+    },
+    {
+      "id": "jwh-12befabf",
+      "name": "肥猫.net",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 41,
+      "parts": 1
+    },
+    {
+      "id": "jwh-9955aecf",
+      "name": "FongMI线路",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 33,
+      "parts": 1
+    },
+    {
+      "id": "jwh-1e08a184",
+      "name": "少儿频道",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 30,
+      "parts": 1
+    },
+    {
+      "id": "jwh-4b971730",
+      "name": "盒子迷2026",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 29,
+      "parts": 1
+    },
+    {
+      "id": "jwh-ac345d16",
+      "name": "周J线路",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 26,
+      "parts": 1
+    },
+    {
+      "id": "jwh-74144ea8",
+      "name": "动漫专属",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 25,
+      "parts": 1
+    },
+    {
+      "id": "jwh-9fe0922d",
+      "name": "X4菠菜园少儿",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 25,
+      "parts": 1
+    },
+    {
+      "id": "jwh-da03bfce",
+      "name": "俊佬在线",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 24,
+      "parts": 1
+    },
+    {
+      "id": "jwh-75795525",
+      "name": "zhangqun1818",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 19,
+      "parts": 1
+    },
+    {
+      "id": "jwh-cef07a33",
+      "name": "老张线路",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 19,
+      "parts": 1
+    },
+    {
+      "id": "jwh-eaafbcce",
+      "name": "软件小哥",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 18,
+      "parts": 1
+    },
+    {
+      "id": "jwh-339e227e",
+      "name": "宝盒线路2026",
+      "enabled": true,
+      "status": "healthy",
+      "sites": 6,
+      "parts": 1
+    }
+  ]
+}
