@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "generator": "tvbox-hub",
   "version": "0.1.0",
-  "buildId": "30307719cf",
-  "generatedAt": "2026-12-05T16:41:46.348Z",
+  "buildId": "1566e7def0",
+  "generatedAt": "2026-12-05T22:53:48.985Z",
   "contentHash": "8134abafa91432b3e878e1a021effbb26048e715b8423b9e67719f8f0db31191",
   "payloadHash": "96d43dd5a3010042b5fddcdbf6200891f153d04d626d3e772f70a054d3b9f399",
   "changed": true,
@@ -20,15 +20,15 @@
   },
   "totals": {
     "sources": 42,
-    "healthy": 39,
+    "healthy": 40,
     "degraded": 2,
-    "failed": 1,
+    "failed": 0,
     "unknown": 0,
     "mode": "single",
     "multiMode": "leaves",
     "sites": 297,
-    "availableSites": 3648,
-    "leaves": 48,
+    "availableSites": 3698,
+    "leaves": 49,
     "homeSections": 6,
     "parses": 11,
     "lives": 2,
@@ -287,6 +287,16 @@
         "chosen": false,
         "sources": [
           "x4"
+        ]
+      },
+      {
+        "id": "xiuxiu-pro-new.meitudata.com/posters/cfb8ff9f5389fddb57223e2e1069e17b.jpg",
+        "spider": "https://xiuxiu-pro-new.meitudata.com/posters/cfb8ff9f5389fddb57223e2e1069e17b.jpg;md5;a9d8ba6bf7504911dd5f7ad01f4efad8",
+        "sites": 50,
+        "dependentSites": 47,
+        "chosen": false,
+        "sources": [
+          "jwh-108118ef"
         ]
       },
       {
@@ -582,6 +592,10 @@
       "sha256": "328cd1ba6e6022fc8ae19bb23141e9ece4b6b5fcd54b981f083f50501da058cc",
       "bytes": 15878
     },
+    "sources/jwh-108118ef.json": {
+      "sha256": "f54a3cf769e81a9a614a7e8c279256b4fe428e27353d025e2bcc8fea97fa3815",
+      "bytes": 12198
+    },
     "sources/jwh-ae850d14.json": {
       "sha256": "0b6689bc187956b220d784e3af24451ad523f0282f593ef09c885fd734bbd012",
       "bytes": 10353
@@ -635,8 +649,8 @@
       "bytes": 5334
     },
     "profiles/all.json": {
-      "sha256": "82ca278307a37cf1c7647784a3671959e4ba684935f4b63f890aade3f6538d3b",
-      "bytes": 6251
+      "sha256": "fa31ad5f258abe8f533e11cb94a2fd4999bfb5715a7bb238b2145c5548e74f21",
+      "bytes": 6373
     },
     "profiles/stable.json": {
       "sha256": "4ddb255b1ce7f88664bad9ac341f9c530437655f725ab601404244e69dbbb772",
@@ -651,11 +665,11 @@
       "bytes": 131
     },
     "profiles/fast.json": {
-      "sha256": "64a6dd8255822a0ac8362a76ac8eba7c5ec1f5f5ff336bd9536ec9dff0df4734",
-      "bytes": 1325
+      "sha256": "7268368b28f444f2d26fe76566f997e082b2d9ad7d55d9d89e4cee1a498fa747",
+      "bytes": 1300
     },
     "profiles/index.json": {
-      "sha256": "27c9b3b81b47978ff32d40b47c150f591cabfd3b72dc190b85550322a667954d",
+      "sha256": "c2edd31ae105c65d665d3d1dd47a3c49883a26c52732b5e116348d729a08539e",
       "bytes": 1090
     },
     "hub.jar": {
@@ -667,43 +681,43 @@
       "bytes": 9785
     },
     "multi.json": {
-      "sha256": "b8d1362d086881add040411e37c75e66092de6a99a11362a3175e74d6a9f3336",
-      "bytes": 6714
+      "sha256": "644149c60e83406b2bfe11ea60d61a1a5618c6315569fde8d29e0ebecdacc15e",
+      "bytes": 6836
     },
     "tree.json": {
-      "sha256": "3726904a0c5addac885d8975899ad356e0bb36eb234c5378530ef77bb04451b1",
-      "bytes": 66841
+      "sha256": "9084596315de2462521d9dfbfcdcaaf9833e5876734a0fe2782f399943a7396a",
+      "bytes": 67792
     },
     "home.json": {
-      "sha256": "e830b76b988b0857976c80474c4daaefd1ea058d3f4fe96f2b708c29491abc90",
+      "sha256": "21b5d8e92228f8ff6a7f74ff7951d721c772a65189c015d3e53235b430993802",
       "bytes": 8812
     },
     "tvbox.json": {
-      "sha256": "71a07100ec2cd929509c7139aff0e0b269e3caa404963ad6d66cf47aa3317614",
+      "sha256": "2c81fe3db3beb5aa4ada2d39dee6f5cc61590e83498d796e1738878ec7468464",
       "bytes": 82559
     },
     "tvbox.pretty.json": {
-      "sha256": "4d7f7e289e55991b9cd04483547f3f942207fe2f6f04a434e66cecd5f67f3ab7",
+      "sha256": "70b5a57a5865ea10e3c36cf3dd60ca868e75a94e268e1bf6b1feea6405f1c512",
       "bytes": 106286
     },
     "status.json": {
-      "sha256": "430bc549d7ef51b23ed963f036e9683e46ae7cfb2245741fd32ecee1363ead4a",
-      "bytes": 28056
+      "sha256": "163d11818a979b39bf95c5532f7d91595720db011b9e0f9ff670f3ae5fba39dd",
+      "bytes": 28333
     },
     "badge.json": {
-      "sha256": "c8e6dbcbfbc8f2bf709c51dde012bc0fd578df2057433778883446dbd9429e17",
+      "sha256": "a108e5cd938313cfee9c60519737e9df5717a72560b9f3b7c6d819bf41a80e63",
       "bytes": 94
     },
     ".nojekyll": {
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "bytes": 0
     },
-    "index/30307719cf.json": {
-      "sha256": "71a07100ec2cd929509c7139aff0e0b269e3caa404963ad6d66cf47aa3317614",
+    "index/1566e7def0.json": {
+      "sha256": "2c81fe3db3beb5aa4ada2d39dee6f5cc61590e83498d796e1738878ec7468464",
       "bytes": 82559
     },
-    "history/20261205T164146Z-30307719cf.json": {
-      "sha256": "71a07100ec2cd929509c7139aff0e0b269e3caa404963ad6d66cf47aa3317614",
+    "history/20261205T225348Z-1566e7def0.json": {
+      "sha256": "2c81fe3db3beb5aa4ada2d39dee6f5cc61590e83498d796e1738878ec7468464",
       "bytes": 82559
     }
   },
@@ -936,9 +950,9 @@
       "id": "jwh-108118ef",
       "name": "饭太硬3",
       "enabled": true,
-      "status": "failed",
-      "sites": 0,
-      "parts": 0
+      "status": "healthy",
+      "sites": 50,
+      "parts": 1
     },
     {
       "id": "jwh-ae850d14",
