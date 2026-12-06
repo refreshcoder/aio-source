@@ -2,7 +2,7 @@
   "$schema": "./sources.schema.json",
   "description": "最小示例配置：复制为 config/sources.json 后按需增删源。",
   "settings": {
-    "refreshIntervalMinutes": 30,
+    "refreshIntervalMinutes": 4320,
     "publicBaseUrl": "",
     "server": {
       "host": "127.0.0.1",

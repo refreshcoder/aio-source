@@ -151,7 +151,7 @@ node src/cli.js validate <该源的 URL>
 - 降低 `fetchTimeoutMs`（例如 8000），让坏地址更快失败。
 - 提高 `childConcurrency`（例如 8–10），注意别把出口打满。
 - 对长期只有少量子仓可用的多仓，直接改用其中可用的子仓地址作为单仓源。
-- 把 `refreshIntervalMinutes` 调大（例如 60），减少总请求量。
+- 把 `refreshIntervalMinutes` 调大（默认 4320，即 3 天），减少总请求量。
 
 ### 3.5 发布年龄过大（`publish_age_seconds` 持续增长）
 
@@ -258,7 +258,7 @@ systemctl restart tvbox-hub   # 或 docker compose up -d --build
 | 磁盘 | `data` < 5 MiB，`dist` < 20 MiB（24 版历史） |
 | 请求 | 客户端拉取是低频只读；`/metrics` 建议 15–60s 一次 |
 
-单轮构建的请求量约为：源数 × 镜像数 + 多仓子仓数。30 个源、每源 2 镜像、10 个子仓，大约 90 次 HTTP 请求/30 分钟，对出口压力很小。
+单轮构建的请求量约为：源数 × 镜像数 + 多仓子仓数。30 个源、每源 2 镜像、10 个子仓，大约 90 次 HTTP 请求/3 天，对出口压力很小。
 
 ## 5. 备份
 

@@ -4,7 +4,7 @@ import { parseLooseJson } from './loose-json.js';
 import { ConfigError } from './normalize.js';
 
 export const DEFAULT_SETTINGS = {
-  refreshIntervalMinutes: 30,
+  refreshIntervalMinutes: 4320,
   fetchTimeoutMs: 15000,
   fetchRetries: 1,
   maxBytes: 8 * 1024 * 1024,
@@ -253,7 +253,7 @@ function validateSettings(settings, errors) {
     }
   };
 
-  integer('refreshIntervalMinutes', 1, 1440);
+  integer('refreshIntervalMinutes', 1, 10080);
   integer('fetchTimeoutMs', 1000, 120000);
   integer('fetchRetries', 0, 5);
   integer('concurrency', 1, 32);

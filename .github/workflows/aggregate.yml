@@ -3,7 +3,7 @@ name: aggregate
 on:
   schedule:
     # GitHub may delay scheduled runs; the service retries on its own schedule.
-    - cron: "*/30 * * * *"
+    - cron: "0 0 */3 * *"
   workflow_dispatch:
     inputs:
       force:

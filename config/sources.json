@@ -2,7 +2,7 @@
   "$schema": "./sources.schema.json",
   "description": "TVBox / 影视仓 源清单。默认从聚玩盒子 jsonlist 等公开页面收集，仅做聚合与可用性治理；请遵守当地法律与各源作者的使用条款。",
   "settings": {
-    "refreshIntervalMinutes": 30,
+    "refreshIntervalMinutes": 4320,
     "fetchTimeoutMs": 15000,
     "fetchRetries": 1,
     "concurrency": 4,

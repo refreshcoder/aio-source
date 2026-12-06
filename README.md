@@ -109,7 +109,7 @@ npm test                              # 81 个单元/集成测试
 ```jsonc
 {
   "settings": {
-    "refreshIntervalMinutes": 30,
+    "refreshIntervalMinutes": 4320,
     "publicBaseUrl": "https://tvbox.example.com",
     "aggregationMode": "single",
     "multiMode": "leaves",
@@ -177,7 +177,7 @@ node src/cli.js discover juwanhezi --limit 10 --write
 
 | 字段 | 默认 | 说明 |
 | --- | --- | --- |
-| `refreshIntervalMinutes` | `30` | 自更新间隔（分钟） |
+| `refreshIntervalMinutes` | `4320` | 自更新间隔（分钟，默认 3 天） |
 | `fetchTimeoutMs` | `15000` | 单次 HTTP 超时 |
 | `fetchRetries` | `1` | 单个 URL 的重试次数（5xx/429/网络错误） |
 | `maxBytes` | `8388608` | 单个响应大小上限（8 MiB） |
@@ -253,7 +253,7 @@ node src/cli.js discover juwanhezi --limit 10 --write
 
 ### 3. 熔断退避
 
-连续失败达到 `failureThreshold` 后，该源在 `cooldownMinutes` 内不再发起请求，直接使用缓存（若有）。之后每次继续失败，冷却时间翻倍，直到 `maxCooldownMinutes`。这避免了对已经挂掉的域名每 30 分钟重试一次。
+连续失败达到 `failureThreshold` 后，该源在 `cooldownMinutes` 内不再发起请求，直接使用缓存（若有）。之后每次继续失败，冷却时间翻倍，直到 `maxCooldownMinutes`。这避免了对已经挂掉的域名在每轮构建中反复重试。
 
 `node src/cli.js build --force` 或 `POST /api/refresh?force=1` 可以跳过熔断，用于人工验证。
 
@@ -508,7 +508,7 @@ location / {
 
 ### GitHub Actions（无常驻服务器）
 
-`.github/workflows/aggregate.yml` 每 30 分钟运行一次：
+`.github/workflows/aggregate.yml` 每 3 天运行一次：
 
 1. `npm test`
 2. `node src/cli.js build`
@@ -529,7 +529,7 @@ https://raw.githubusercontent.com/<owner>/<repo>/publish/multi.json
 
 也可以把 GitHub Pages 指向 `publish` 分支，得到 `https://<owner>.github.io/<repo>/tvbox.json`；此时把 workflow 里的 `TVBOXHUB_PUBLIC_BASE_URL` 改成 Pages 地址。
 
-> GitHub 的 cron 不保证准点，常见延迟 5–20 分钟；对“30 分钟级”更新足够。需要更实时请用常驻服务。
+> GitHub 的 cron 不保证准点，常见延迟 5–20 分钟；对“3 天级”更新足够。需要更实时请用常驻服务或手动触发 `workflow_dispatch`。
 
 ## 运维
 

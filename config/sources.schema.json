@@ -9,7 +9,7 @@
     "settings": {
       "type": "object",
       "properties": {
-        "refreshIntervalMinutes": { "type": "integer", "minimum": 1 },
+        "refreshIntervalMinutes": { "type": "integer", "minimum": 1, "maximum": 10080 },
         "fetchTimeoutMs": { "type": "integer", "minimum": 1000 },
         "fetchRetries": { "type": "integer", "minimum": 0, "maximum": 5 },
         "concurrency": { "type": "integer", "minimum": 1, "maximum": 32 },
