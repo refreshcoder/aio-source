@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "generator": "tvbox-hub",
   "version": "0.1.0",
-  "buildId": "3294f75367",
-  "generatedAt": "2026-12-06T03:37:56.269Z",
+  "buildId": "9ff3fe91b0",
+  "generatedAt": "2026-12-06T12:45:19.585Z",
   "contentHash": "8134abafa91432b3e878e1a021effbb26048e715b8423b9e67719f8f0db31191",
   "payloadHash": "96d43dd5a3010042b5fddcdbf6200891f153d04d626d3e772f70a054d3b9f399",
   "changed": true,
@@ -27,8 +27,8 @@
     "mode": "single",
     "multiMode": "leaves",
     "sites": 297,
-    "availableSites": 3576,
-    "leaves": 47,
+    "availableSites": 3700,
+    "leaves": 49,
     "homeSections": 6,
     "parses": 11,
     "lives": 2,
@@ -121,6 +121,17 @@
         "chosen": false,
         "sources": [
           "cttv"
+        ]
+      },
+      {
+        "id": "szyyds.cn/tv/x.jpg",
+        "spider": "https://szyyds.cn/tv/x.jpg;md5;4ce29ce27eeff6a73a230dd92d98ba0c",
+        "sites": 122,
+        "dependentSites": 80,
+        "chosen": false,
+        "sources": [
+          "tinghao",
+          "xhztv-dc"
         ]
       },
       {
@@ -219,8 +230,8 @@
       {
         "id": "7337.kstore.vip/xw/kjtw.jar",
         "spider": "https://7337.kstore.vip/xw/kjtw.jar",
-        "sites": 74,
-        "dependentSites": 52,
+        "sites": 76,
+        "dependentSites": 53,
         "chosen": false,
         "sources": [
           "jwh-400992d0"
@@ -457,17 +468,21 @@
       "sha256": "ccd5cc534105685b6a1c8312d1c688e97e6a47e39854c30e7dd7e7a1fb683673",
       "bytes": 11646
     },
-    "sources/tinghao/part-49ae-2-49ae.json": {
+    "sources/tinghao/part-60a7-2-60a7.json": {
+      "sha256": "0e197497743227b04c070ed9dd0515f4e76b9f1a9f0c02e1252a07e651c3e6eb",
+      "bytes": 24056
+    },
+    "sources/tinghao/part-49ae-3-49ae.json": {
       "sha256": "7205fcaea48f7a0e26837db592929a9e4ea7a1049089495e998da1a142a85a79",
       "bytes": 12228
     },
-    "sources/tinghao/part-62d0-3-62d0.json": {
+    "sources/tinghao/part-62d0-4-62d0.json": {
       "sha256": "4cc6434d48926851ba07863d7511f0e976167e7a31e7b0563f0c744a2bdb0ee8",
       "bytes": 90693
     },
     "sources/tinghao.json": {
-      "sha256": "253f038115ae344e20eb1b70d665e2f8102d884b0ba5c8e6b6e91bf312e4de1b",
-      "bytes": 430
+      "sha256": "f4ac568637aa5106c585e2313f0f2bd6df80805c0d2c6e9f95926fc86db7d159",
+      "bytes": 570
     },
     "sources/gaotian.json": {
       "sha256": "1488e192b769cfbff897706a44190676ea19544b011123f6aa247cd89790f107",
@@ -533,13 +548,17 @@
       "sha256": "46283b8fc7a4442c4c3f0bbaa807388cb7c337b91a0b166bb76e8e7c02bf6e66",
       "bytes": 7006
     },
-    "sources/xhztv-dc/dxawi-4-e437.json": {
+    "sources/xhztv-dc/part-00a4-4-00a4.json": {
+      "sha256": "4dcd213bccaa1bc3f9844c13785d496e63c3fa854156f9511362b2297277280d",
+      "bytes": 24038
+    },
+    "sources/xhztv-dc/dxawi-5-e437.json": {
       "sha256": "6edf15031eb4b23b75fbdbbaa8db693f05d1cdd66068ff3a7add2b0df462f73d",
       "bytes": 10320
     },
     "sources/xhztv-dc.json": {
-      "sha256": "8613a7ffbf0bc3d6dd42b5b99a9f9f19dbc60c8b0bc3141cfcfc9efca3ec6fd7",
-      "bytes": 551
+      "sha256": "b381ea6b3f7eb28b94fea6d872f4a346ad649c02656585316d81a174024e3796",
+      "bytes": 686
     },
     "sources/jwh-6fe13933.json": {
       "sha256": "24bb991463d5b1f15e3273b8d5ff697eeb81ca476603c5c90306f4696f60fef5",
@@ -566,8 +585,8 @@
       "bytes": 14921
     },
     "sources/jwh-400992d0.json": {
-      "sha256": "533cd97e1bb05827f9c3fc0892e34dc2dca293f15fb0bdbb8ad3dc78f9974608",
-      "bytes": 23901
+      "sha256": "978c51e4908646da0bd31bea9e8fc0bafaa2d22edffde7fedf34b0589f33aec1",
+      "bytes": 24330
     },
     "sources/jwh-60078f87.json": {
       "sha256": "328cd1ba6e6022fc8ae19bb23141e9ece4b6b5fcd54b981f083f50501da058cc",
@@ -630,8 +649,8 @@
       "bytes": 5334
     },
     "profiles/all.json": {
-      "sha256": "fe91550fd637c6640e5e0ff307e03e43c9460571f8f77e479b80b313fd99eaa6",
-      "bytes": 6057
+      "sha256": "fa31ad5f258abe8f533e11cb94a2fd4999bfb5715a7bb238b2145c5548e74f21",
+      "bytes": 6373
     },
     "profiles/stable.json": {
       "sha256": "4ddb255b1ce7f88664bad9ac341f9c530437655f725ab601404244e69dbbb772",
@@ -646,11 +665,11 @@
       "bytes": 131
     },
     "profiles/fast.json": {
-      "sha256": "d7495625d533d9257e4ef98c53d14cb579b0d41d305b93a84697ee2755405518",
-      "bytes": 1302
+      "sha256": "f815777b5ceceaeb050e23d7d39307bbad12d3c9bf59f4f1bccee4fd9d0ed173",
+      "bytes": 1323
     },
     "profiles/index.json": {
-      "sha256": "0bb6dd6db9a37bad990f9e8fc8a2fc4f61a2a54cecda7be3abbd1d64007264e1",
+      "sha256": "fea15494daf89d401353a0913ce68e2f5420eb876d2ef176ba04fb518ad4cd97",
       "bytes": 1090
     },
     "hub.jar": {
@@ -662,28 +681,28 @@
       "bytes": 9785
     },
     "multi.json": {
-      "sha256": "a859b739b62836ad21adb7992e7a57d51f4b71a79399865e35939e2658537d84",
-      "bytes": 6520
+      "sha256": "644149c60e83406b2bfe11ea60d61a1a5618c6315569fde8d29e0ebecdacc15e",
+      "bytes": 6836
     },
     "tree.json": {
-      "sha256": "da0fb3e661905101fe0b85ab2e04abc1c4add5525be3c1a2466fed6997c070ff",
-      "bytes": 66616
+      "sha256": "e4fd1acf0689df8213f85604772c93c29aad08812b144374037243e63eb144ab",
+      "bytes": 67803
     },
     "home.json": {
-      "sha256": "bb2e53931a841cc3e9d715214f922120b7ced84e70654533e91390ceb53f25ff",
+      "sha256": "9acce014f822cd1e85f42b00877f49350f7fa56f619d24a1ed58812253bdc450",
       "bytes": 8812
     },
     "tvbox.json": {
-      "sha256": "1ee81c14154d6fc4a3569cbbd9bd99c26880e81b7c40551836c4566a30741d23",
+      "sha256": "7080b199d6cd53067a6883f96cd7d412a445315e520a4956562cfdad1ee254da",
       "bytes": 82559
     },
     "tvbox.pretty.json": {
-      "sha256": "ecec1758ec2ce1e1ea57685a5e3d5ebf06fbdd71438545221e6829a025622b93",
+      "sha256": "5eb314532d8f2f5a6e0fd5aa1bcc7c9e83b424ad70757e1947fe2ee2092f6f21",
       "bytes": 106286
     },
     "status.json": {
-      "sha256": "43b3ec40377905c16d0ab873ebd112ca9d0ad01bc3021be67e4eaf21abe62190",
-      "bytes": 28155
+      "sha256": "d16829e510b4884521ece2cc7ee9ab6dd227b94205f0b085055dfb46c818987b",
+      "bytes": 28340
     },
     "badge.json": {
       "sha256": "a108e5cd938313cfee9c60519737e9df5717a72560b9f3b7c6d819bf41a80e63",
@@ -693,12 +712,12 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "bytes": 0
     },
-    "index/3294f75367.json": {
-      "sha256": "1ee81c14154d6fc4a3569cbbd9bd99c26880e81b7c40551836c4566a30741d23",
+    "index/9ff3fe91b0.json": {
+      "sha256": "7080b199d6cd53067a6883f96cd7d412a445315e520a4956562cfdad1ee254da",
       "bytes": 82559
     },
-    "history/20261206T033756Z-3294f75367.json": {
-      "sha256": "1ee81c14154d6fc4a3569cbbd9bd99c26880e81b7c40551836c4566a30741d23",
+    "history/20261206T124519Z-9ff3fe91b0.json": {
+      "sha256": "7080b199d6cd53067a6883f96cd7d412a445315e520a4956562cfdad1ee254da",
       "bytes": 82559
     }
   },
@@ -748,8 +767,8 @@
       "name": "挺好分享多仓",
       "enabled": true,
       "status": "degraded",
-      "sites": 369,
-      "parts": 3
+      "sites": 430,
+      "parts": 4
     },
     {
       "id": "gaotian",
@@ -860,8 +879,8 @@
       "name": "小盒子多仓",
       "enabled": true,
       "status": "degraded",
-      "sites": 150,
-      "parts": 4
+      "sites": 211,
+      "parts": 5
     },
     {
       "id": "jwh-6fe13933",
@@ -916,7 +935,7 @@
       "name": "星微Vip",
       "enabled": true,
       "status": "healthy",
-      "sites": 74,
+      "sites": 76,
       "parts": 1
     },
     {
