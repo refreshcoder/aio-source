@@ -36,7 +36,7 @@ jobs:
 
       - name: Aggregate
         env:
-          TVBOXHUB_PUBLIC_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/publish
+          TVBOXHUB_PUBLIC_BASE_URL: https://aio-source.netlify.app
         run: node src/cli.js build ${{ (github.event_name == 'workflow_dispatch' && inputs.force) && '--force' || '' }}
 
       - name: Publish dist to the publish branch

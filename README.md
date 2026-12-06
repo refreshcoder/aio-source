@@ -527,7 +527,13 @@ https://raw.githubusercontent.com/<owner>/<repo>/publish/tvbox.json
 https://raw.githubusercontent.com/<owner>/<repo>/publish/multi.json
 ```
 
-也可以把 GitHub Pages 指向 `publish` 分支，得到 `https://<owner>.github.io/<repo>/tvbox.json`；此时把 workflow 里的 `TVBOXHUB_PUBLIC_BASE_URL` 改成 Pages 地址。
+也可以把 GitHub Pages 或 Netlify 指向 `publish` 分支。当前 Netlify 静态站：
+
+```text
+https://aio-source.netlify.app/tvbox.json
+```
+
+静态站只包含 `tvbox.json` / `multi.json` / `home.json` / `sources` / `profiles` / jar，不包含动态 `/p`、`/console`、`/api/probe`；这些需要 Netlify Functions，见 [docs/NETLIFY.md](docs/NETLIFY.md)。
 
 > GitHub 的 cron 不保证准点，常见延迟 5–20 分钟；对“3 天级”更新足够。需要更实时请用常驻服务或手动触发 `workflow_dispatch`。
 
