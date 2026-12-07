@@ -1,1 +1,1 @@
-{"urls":[{"name":"当前单仓（推荐）","url":"https://raw.githubusercontent.com/refreshcoder/aio-source/publish/tvbox.json"},{"name":"4K小盒子","url":"https://raw.githubusercontent.com/refreshcoder/aio-source/publish/sources/4k.json"}]}
+{"urls":[{"name":"当前单仓（推荐）","url":"https://aio-source.netlify.app/tvbox.json"},{"name":"4K小盒子","url":"https://aio-source.netlify.app/sources/4k.json"}]}
