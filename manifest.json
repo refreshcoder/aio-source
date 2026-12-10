@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "generator": "tvbox-hub",
   "version": "0.1.0",
-  "buildId": "66a43fd50e",
-  "generatedAt": "2026-12-07T06:33:23.465Z",
+  "buildId": "e3649a8524",
+  "generatedAt": "2026-12-10T13:17:35.315Z",
   "contentHash": "8134abafa91432b3e878e1a021effbb26048e715b8423b9e67719f8f0db31191",
   "payloadHash": "c10b4cb1c541d1f99036ef8df286ee12e1b6d00257fd0c93577059626ce838ae",
   "changed": true,
@@ -27,7 +27,7 @@
     "mode": "single",
     "multiMode": "leaves",
     "sites": 297,
-    "availableSites": 3700,
+    "availableSites": 3697,
     "leaves": 49,
     "homeSections": 6,
     "parses": 11,
@@ -62,10 +62,10 @@
         ]
       },
       {
-        "id": "oss4liview.moji.com/thd_file/2026/12/06/1a22b4445703d74d897dfc2b747172cc.jpg",
-        "spider": "http://oss4liview.moji.com/thd_file/2026/12/06/1a22b4445703d74d897dfc2b747172cc.jpg;md5;3d05302028877115c7469a681efba898",
-        "sites": 294,
-        "dependentSites": 294,
+        "id": "oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
+        "spider": "http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg;md5;c46facad4c413b8e959aeedb1413e1ba",
+        "sites": 291,
+        "dependentSites": 291,
         "chosen": false,
         "sources": [
           "jwh-2deb7db8",
@@ -290,8 +290,8 @@
         ]
       },
       {
-        "id": "xiuxiu-pro-new.meitudata.com/posters/59a04682429de6802fdea4cebf0d0e76.jpg",
-        "spider": "https://xiuxiu-pro-new.meitudata.com/posters/59a04682429de6802fdea4cebf0d0e76.jpg;md5;95f26899d1e3329c032aff66d595eed2",
+        "id": "xiuxiu-pro-new.meitudata.com/posters/dd67600ce22f3791f5147870f097396f.jpg",
+        "spider": "https://xiuxiu-pro-new.meitudata.com/posters/dd67600ce22f3791f5147870f097396f.jpg;md5;260ed9feb9da3e76147be7ee9e017005",
         "sites": 50,
         "dependentSites": 47,
         "chosen": false,
@@ -331,8 +331,8 @@
         ]
       },
       {
-        "id": "w.junce.dpdns.org/pandaq261201.png",
-        "spider": "http://w.junce.dpdns.org/pandaQ261201.png;md5;5c98ab9adb1c5ae8aecc03749fc007fb",
+        "id": "w.junce.dpdns.org/pandaq261207c.png",
+        "spider": "http://w.junce.dpdns.org/PandaQ261207c.png;md5;5385def0705ac4c16cb7b5d4ea5b28ac",
         "sites": 41,
         "dependentSites": 40,
         "chosen": false,
@@ -453,8 +453,8 @@
       "bytes": 57733
     },
     "sources/wangerxiao.json": {
-      "sha256": "c1073198c55ab69176261cf95c61ec42ef156290b65a49e55c2de4fff217c4f6",
-      "bytes": 18317
+      "sha256": "82037c8ba5a2871f6345ca13a26b8d24692ac9262e11959314cf94f07bcb6c1a",
+      "bytes": 18190
     },
     "sources/4k.json": {
       "sha256": "2fe288581dd361c17311fb673a43f5fc6ac77985e72909243b7778b330d86e39",
@@ -569,16 +569,16 @@
       "bytes": 32916
     },
     "sources/jwh-20553160.json": {
-      "sha256": "6074c04e4cccefcc8ace63ab2885d40b0a590e6f5988c306fd0d0178a76730d6",
-      "bytes": 34897
+      "sha256": "abea4f8ecb77c3ae75e2f43d5e019640c03b9a9f1474c537cd32938f580c77ad",
+      "bytes": 34907
     },
     "sources/jwh-2deb7db8.json": {
-      "sha256": "623413db1c5ccc937adb96217b96d122da6da9ff89729cca030a6392b89ed90a",
-      "bytes": 18353
+      "sha256": "05aa694b68860de344697ccf24a37e68da876e7a5178900ba2eac8216e0d2c2b",
+      "bytes": 18226
     },
     "sources/jwh-9900cbf9.json": {
-      "sha256": "b0a5b4e89a40095e30fbf480279a297db43f3da8103d96f7ef8e12e373f33ec0",
-      "bytes": 18335
+      "sha256": "f8e66a9eb9575bcc75aecde39ca6c89aaec7aa01177c2bfac2ad49e732a8ee28",
+      "bytes": 18208
     },
     "sources/jwh-a47397e2.json": {
       "sha256": "3778360e10e60821ae44fe56b516b70ea2fdb25d257b0967714916060ff359c8",
@@ -593,7 +593,7 @@
       "bytes": 15843
     },
     "sources/jwh-108118ef.json": {
-      "sha256": "43af8e81b1c8e66b74c9ce0c8a7caf2d3983d06f33862099532508f1a4e24377",
+      "sha256": "69d82d6d1696273aa781c2bf201d93e1e822cd06f0d1eb2e781ecdc0c8757258",
       "bytes": 12175
     },
     "sources/jwh-ae850d14.json": {
@@ -601,8 +601,8 @@
       "bytes": 10318
     },
     "sources/jwh-12befabf.json": {
-      "sha256": "6e944796feee4364bee95b68999678c37a06c2c980cedb3ff0aa0fc46e563510",
-      "bytes": 12782
+      "sha256": "9f8dac973f041b743f0473541c79c5fc87ce97a917a05842bdc9f914038071e0",
+      "bytes": 12783
     },
     "sources/jwh-9955aecf.json": {
       "sha256": "9ddfde6ff96744ae1ebe0569e2ac68d4865e8d6768a0c6fd5968aae1959eb20e",
@@ -665,11 +665,11 @@
       "bytes": 96
     },
     "profiles/fast.json": {
-      "sha256": "2b8adaba11dca8a4d3ff1b410439cf5741132623a2770f026d6c38bfe027fbf3",
-      "bytes": 928
+      "sha256": "33a91c8a350233a630ae3a9de8dea797678774ff6fb68a955c5812f0c2dbc0ce",
+      "bytes": 936
     },
     "profiles/index.json": {
-      "sha256": "af6b6e49309044a80cc6c901b6c39012b51aac629cdd58ef89f5684c67d84305",
+      "sha256": "ad30fd52bac31e7af90fa85d930d91991b76548f5e5a845fb8c367abf00da18e",
       "bytes": 915
     },
     "hub.jar": {
@@ -685,24 +685,24 @@
       "bytes": 5086
     },
     "tree.json": {
-      "sha256": "b8eb0140a77a31120f44dcb34679a1130b10eba4c31be74e4631c14bad1c64a7",
-      "bytes": 67797
+      "sha256": "cb3786bd773854046878b54865408cc8af746c74782ecc9dcebae840a34f1604",
+      "bytes": 67803
     },
     "home.json": {
-      "sha256": "697469ecbba5c671acb268c9b2ca3c8b0448e105a1abc76cfdf3a0fb36d8f91c",
+      "sha256": "f6fb6e8dacbcb7c1378f62cb2f8bb56b751ee71e5872b08432e95e42d4997811",
       "bytes": 8812
     },
     "tvbox.json": {
-      "sha256": "8095f89292e461cd4dd0b18b8c4164f72a2fb07aabda148587748e0ae70f0296",
+      "sha256": "1270cbf6ffe0359dbe8e17d5e7179459efdf8c6f00bb86ca158abcc854ee5a2f",
       "bytes": 82524
     },
     "tvbox.pretty.json": {
-      "sha256": "ec406936a3dbe4812e0d249f7f68f513ed4291ea92286f1a4534c250bb1aa6a1",
+      "sha256": "5d3a776a8075b0b597a2a06bb63d8b618a851ee5a7b1add910451bef51a86a90",
       "bytes": 106251
     },
     "status.json": {
-      "sha256": "ac61040c0e0a24cfb40397bd5547261799cf4c85f36c9b491d3aee60df989d6f",
-      "bytes": 28332
+      "sha256": "41ac99b58f029bafac08443781e402e98f8d6efb58830ebebb8e424226da7b0d",
+      "bytes": 28337
     },
     "badge.json": {
       "sha256": "a108e5cd938313cfee9c60519737e9df5717a72560b9f3b7c6d819bf41a80e63",
@@ -712,12 +712,12 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "bytes": 0
     },
-    "index/66a43fd50e.json": {
-      "sha256": "8095f89292e461cd4dd0b18b8c4164f72a2fb07aabda148587748e0ae70f0296",
+    "index/e3649a8524.json": {
+      "sha256": "1270cbf6ffe0359dbe8e17d5e7179459efdf8c6f00bb86ca158abcc854ee5a2f",
       "bytes": 82524
     },
-    "history/20261207T063323Z-66a43fd50e.json": {
-      "sha256": "8095f89292e461cd4dd0b18b8c4164f72a2fb07aabda148587748e0ae70f0296",
+    "history/20261210T131735Z-e3649a8524.json": {
+      "sha256": "1270cbf6ffe0359dbe8e17d5e7179459efdf8c6f00bb86ca158abcc854ee5a2f",
       "bytes": 82524
     }
   },
@@ -743,7 +743,7 @@
       "name": "王二小",
       "enabled": true,
       "status": "healthy",
-      "sites": 98,
+      "sites": 97,
       "parts": 1
     },
     {
@@ -911,7 +911,7 @@
       "name": "王二小备用",
       "enabled": true,
       "status": "healthy",
-      "sites": 98,
+      "sites": 97,
       "parts": 1
     },
     {
@@ -919,7 +919,7 @@
       "name": "牛二线路",
       "enabled": true,
       "status": "healthy",
-      "sites": 98,
+      "sites": 97,
       "parts": 1
     },
     {
