@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "generator": "tvbox-hub",
   "version": "0.1.0",
-  "buildId": "e3649a8524",
-  "generatedAt": "2026-12-10T13:17:35.315Z",
+  "buildId": "c089f09b39",
+  "generatedAt": "2026-12-13T11:55:53.565Z",
   "contentHash": "8134abafa91432b3e878e1a021effbb26048e715b8423b9e67719f8f0db31191",
   "payloadHash": "c10b4cb1c541d1f99036ef8df286ee12e1b6d00257fd0c93577059626ce838ae",
   "changed": true,
@@ -27,8 +27,8 @@
     "mode": "single",
     "multiMode": "leaves",
     "sites": 297,
-    "availableSites": 3697,
-    "leaves": 49,
+    "availableSites": 3574,
+    "leaves": 47,
     "homeSections": 6,
     "parses": 11,
     "lives": 2,
@@ -62,8 +62,8 @@
         ]
       },
       {
-        "id": "oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
-        "spider": "http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg;md5;c46facad4c413b8e959aeedb1413e1ba",
+        "id": "oss4liview.moji.com/thd_file/2026/12/12/1abe79877806271570e8c466b5fe3476.jpg",
+        "spider": "http://oss4liview.moji.com/thd_file/2026/12/12/1abe79877806271570e8c466b5fe3476.jpg;md5;0820e221d17afac4239893ffea24e065",
         "sites": 291,
         "dependentSites": 291,
         "chosen": false,
@@ -121,17 +121,6 @@
         "chosen": false,
         "sources": [
           "cttv"
-        ]
-      },
-      {
-        "id": "szyyds.cn/tv/x.jpg",
-        "spider": "https://szyyds.cn/tv/x.jpg;md5;4ce29ce27eeff6a73a230dd92d98ba0c",
-        "sites": 122,
-        "dependentSites": 80,
-        "chosen": false,
-        "sources": [
-          "tinghao",
-          "xhztv-dc"
         ]
       },
       {
@@ -200,7 +189,7 @@
       {
         "id": "clun.top/jar/xs.jar",
         "spider": "https://clun.top/jar/xs.jar",
-        "sites": 93,
+        "sites": 92,
         "dependentSites": 20,
         "chosen": false,
         "sources": [
@@ -208,10 +197,10 @@
         ]
       },
       {
-        "id": "nos.netease.com/vcloud-statistic/nrtc/88d66077-6094-417f-9ed5-0d838d489389.png",
-        "spider": "https://nos.netease.com/vcloud-statistic/nrtc/88d66077-6094-417f-9ed5-0d838d489389.png;md5;3e4d620625267af60d6c19f03c953a74",
-        "sites": 86,
-        "dependentSites": 86,
+        "id": "nos.netease.com/vcloud-statistic/nrtc/c7d4ffca-14e3-489f-a385-839171aecdcf.png",
+        "spider": "https://nos.netease.com/vcloud-statistic/nrtc/c7d4ffca-14e3-489f-a385-839171aecdcf.png;md5;0b3724abbc756b8911bf54d285818b65",
+        "sites": 87,
+        "dependentSites": 87,
         "chosen": false,
         "sources": [
           "jwh-a47397e2"
@@ -331,16 +320,6 @@
         ]
       },
       {
-        "id": "w.junce.dpdns.org/pandaq261207c.png",
-        "spider": "http://w.junce.dpdns.org/PandaQ261207c.png;md5;5385def0705ac4c16cb7b5d4ea5b28ac",
-        "sites": 41,
-        "dependentSites": 40,
-        "chosen": false,
-        "sources": [
-          "jwh-12befabf"
-        ]
-      },
-      {
         "id": "img2.gelonghui.com/library/3f9b9-de4a5d2c-7fea-4d70-8a85-79be6c379621.png",
         "spider": "https://img2.gelonghui.com/library/3f9b9-de4a5d2c-7fea-4d70-8a85-79be6c379621.png;md5;3f9b9cac793a3e9b818131c8a7208800",
         "sites": 40,
@@ -348,6 +327,16 @@
         "chosen": false,
         "sources": [
           "feimao"
+        ]
+      },
+      {
+        "id": "w.junce.dpdns.org/pandaq1213.png",
+        "spider": "http://w.junce.dpdns.org/pandaQ1213.png;md5;‎0EEBCCA071D23B7748C3E1B7F921D859‎",
+        "sites": 40,
+        "dependentSites": 39,
+        "chosen": false,
+        "sources": [
+          "jwh-12befabf"
         ]
       },
       {
@@ -403,7 +392,7 @@
       },
       {
         "id": "gh-proxy.com/raw.githubusercontent.com/zhoujck/config/main/jar/wuao.txt",
-        "spider": "https://gh-proxy.com/raw.githubusercontent.com/zhoujck/config/main/jar/wuao.txt;md5;3e4d620625267af60d6c19f03c953a74",
+        "spider": "https://gh-proxy.com/raw.githubusercontent.com/zhoujck/config/main/jar/wuao.txt;md5;0b3724abbc756b8911bf54d285818b65",
         "sites": 26,
         "dependentSites": 23,
         "chosen": false,
@@ -453,7 +442,7 @@
       "bytes": 57733
     },
     "sources/wangerxiao.json": {
-      "sha256": "82037c8ba5a2871f6345ca13a26b8d24692ac9262e11959314cf94f07bcb6c1a",
+      "sha256": "0d00b5151059a009a967f6e2f296e818f21ec67cd635740d1881115dc963f762",
       "bytes": 18190
     },
     "sources/4k.json": {
@@ -468,21 +457,17 @@
       "sha256": "7ebb05d55ab8f791db5ab7fe8666295d246e998f0d31f6ca3f643539952c0137",
       "bytes": 11611
     },
-    "sources/tinghao/part-60a7-2-60a7.json": {
-      "sha256": "90aa1350626dc5a9b6dffda2d516a6aefab31bc737b8fc80c805100755528c37",
-      "bytes": 24021
-    },
-    "sources/tinghao/part-49ae-3-49ae.json": {
+    "sources/tinghao/part-49ae-2-49ae.json": {
       "sha256": "1273bbebf9fb1304bd4fa9466f2d7c66e9d935ec6a75a118c752d0235e89390d",
       "bytes": 12193
     },
-    "sources/tinghao/part-62d0-4-62d0.json": {
+    "sources/tinghao/part-62d0-3-62d0.json": {
       "sha256": "51dfd5d5e07c0f27bba8f3877d7dc80f38b598c9d9cd9d512a0242252de25eb2",
       "bytes": 90658
     },
     "sources/tinghao.json": {
-      "sha256": "6537fc190acb6f1684306fa04b2a4c69b0edf5b0f86d0d09c989a2b896c119eb",
-      "bytes": 430
+      "sha256": "177749ea7c49c8fc67233fc081ea08c695f6d5c0577df63ecb7cd3bbcde7c749",
+      "bytes": 325
     },
     "sources/gaotian.json": {
       "sha256": "9cd27968c4efb6aa963c472216de53080c75f2a1b8e32bcff2fb753910df876d",
@@ -501,8 +486,8 @@
       "bytes": 30688
     },
     "sources/clun.json": {
-      "sha256": "e25904066e0906ccd2f1959f26b272413f327a0606db4f0a8bc0522d617bae22",
-      "bytes": 24620
+      "sha256": "1803965f17eae572c6010923c82fa21b3a89988440c9717a74a24bb134c25c2f",
+      "bytes": 24533
     },
     "sources/bh.json": {
       "sha256": "44747928b93178fadde00d2ea00f9c714c69a21f760ee3579aa7f35112fd1d50",
@@ -548,17 +533,13 @@
       "sha256": "3bf1f0210ade3fc6871ad6fb79396dfe223c97014759b6a2feded376c8e2e400",
       "bytes": 6971
     },
-    "sources/xhztv-dc/part-00a4-4-00a4.json": {
-      "sha256": "0002ce8f6281f7b0987d7cc41015dfef8b6d2f317f9dd06bf9dc06bc89500a64",
-      "bytes": 24003
-    },
-    "sources/xhztv-dc/dxawi-5-e437.json": {
+    "sources/xhztv-dc/dxawi-4-e437.json": {
       "sha256": "938c4d6f5f5d0c955634b86ef1284607041813c75871541548080e03c5d4a7e1",
       "bytes": 10285
     },
     "sources/xhztv-dc.json": {
-      "sha256": "bff6037ec9a308e997762e22d4ff784219b1b03b745634861454a72f5f45c19d",
-      "bytes": 511
+      "sha256": "a985d168253a1a36ea8a8622a9ed5425bcdac1633bda8aeb960ad241ac885a59",
+      "bytes": 411
     },
     "sources/jwh-6fe13933.json": {
       "sha256": "7a738941b44c746baf9f428cb3feecbb4015189705a1fbef685a8077458dc8a9",
@@ -573,16 +554,16 @@
       "bytes": 34907
     },
     "sources/jwh-2deb7db8.json": {
-      "sha256": "05aa694b68860de344697ccf24a37e68da876e7a5178900ba2eac8216e0d2c2b",
+      "sha256": "652d0beccecee777c82719f344b0da388448a671846f3f6b90e447703e314a23",
       "bytes": 18226
     },
     "sources/jwh-9900cbf9.json": {
-      "sha256": "f8e66a9eb9575bcc75aecde39ca6c89aaec7aa01177c2bfac2ad49e732a8ee28",
+      "sha256": "1229f4f09d013ef7e6616ae1f502323b22fd97d1750e29aa22939af5fa06a2f3",
       "bytes": 18208
     },
     "sources/jwh-a47397e2.json": {
-      "sha256": "3778360e10e60821ae44fe56b516b70ea2fdb25d257b0967714916060ff359c8",
-      "bytes": 14886
+      "sha256": "9435e7629d8d990938a9a54267f87037701ad98e8b2e43377cfc36eb07812078",
+      "bytes": 15012
     },
     "sources/jwh-400992d0.json": {
       "sha256": "e0afb0ff1c976763cd5f9efb800c6b9f227406b251e3a8c7db8df9d01e103ea8",
@@ -601,8 +582,8 @@
       "bytes": 10318
     },
     "sources/jwh-12befabf.json": {
-      "sha256": "9f8dac973f041b743f0473541c79c5fc87ce97a917a05842bdc9f914038071e0",
-      "bytes": 12783
+      "sha256": "4ce93a2b9b3076d28d22a525495282ae6e104597e474e0e11a7947e0c73f7e57",
+      "bytes": 12680
     },
     "sources/jwh-9955aecf.json": {
       "sha256": "9ddfde6ff96744ae1ebe0569e2ac68d4865e8d6768a0c6fd5968aae1959eb20e",
@@ -617,7 +598,7 @@
       "bytes": 11346
     },
     "sources/jwh-ac345d16.json": {
-      "sha256": "2fa11c3853b4e148650d609ebd49fb0ee1bc0a64db587ab4083c3ef9fafb6eb2",
+      "sha256": "7f5aa502b3db1ceca08df6891789aa92f9e4e94370ff0d24432159140f6dd2f1",
       "bytes": 6976
     },
     "sources/jwh-74144ea8.json": {
@@ -649,8 +630,8 @@
       "bytes": 5299
     },
     "profiles/all.json": {
-      "sha256": "4a2acb267711a9a911450136dc399cce19a1f66df695253c3a87fd1595ece70c",
-      "bytes": 4623
+      "sha256": "d1ef815b6f7937d3d38c309466dedde96d36e85a11fb5b0729032778f6fbd52a",
+      "bytes": 4377
     },
     "profiles/stable.json": {
       "sha256": "4d3f6f0bf5c1048b51248bb985a4fe4917dcd9db79ef6dfee5f2d1738ccb6e13",
@@ -665,11 +646,11 @@
       "bytes": 96
     },
     "profiles/fast.json": {
-      "sha256": "33a91c8a350233a630ae3a9de8dea797678774ff6fb68a955c5812f0c2dbc0ce",
-      "bytes": 936
+      "sha256": "2b35bb98135d7a570e386299f3c81ff5a67112dc2c21a8d56fbc231239d1d359",
+      "bytes": 931
     },
     "profiles/index.json": {
-      "sha256": "ad30fd52bac31e7af90fa85d930d91991b76548f5e5a845fb8c367abf00da18e",
+      "sha256": "e8f891bdce82de53e899696d447ba8da6ad99f8fadd8a9c1954a4ed8d1ab9b01",
       "bytes": 915
     },
     "hub.jar": {
@@ -681,28 +662,28 @@
       "bytes": 9785
     },
     "multi.json": {
-      "sha256": "ab27e2986083bb52e112233454ade7fb234c8928639f3c19d2ef6e548842d0c5",
-      "bytes": 5086
+      "sha256": "b9c2674667c47c48e094fb8e915d8eaef10e4405dbe914166f68701da825b7fc",
+      "bytes": 4840
     },
     "tree.json": {
-      "sha256": "cb3786bd773854046878b54865408cc8af746c74782ecc9dcebae840a34f1604",
-      "bytes": 67803
+      "sha256": "b4158dbfb3f822e6c87784cbf38203545f6fc7b34882c1a5cf1bb7aef6cc34cd",
+      "bytes": 66687
     },
     "home.json": {
-      "sha256": "f6fb6e8dacbcb7c1378f62cb2f8bb56b751ee71e5872b08432e95e42d4997811",
+      "sha256": "ff7999c682551403fe4cfc218bf9c2ec186d796e55e3af87a912c1ef1d6a612d",
       "bytes": 8812
     },
     "tvbox.json": {
-      "sha256": "1270cbf6ffe0359dbe8e17d5e7179459efdf8c6f00bb86ca158abcc854ee5a2f",
+      "sha256": "d92028c17effe84ea66d9ecfc9f7d63e7ba6c6c210dd17f6eb07d5c95965a19b",
       "bytes": 82524
     },
     "tvbox.pretty.json": {
-      "sha256": "5d3a776a8075b0b597a2a06bb63d8b618a851ee5a7b1add910451bef51a86a90",
+      "sha256": "bf9434e8b58f97aefc165cb330dd82f57f8634e6654091c8cafd18760a546a4d",
       "bytes": 106251
     },
     "status.json": {
-      "sha256": "41ac99b58f029bafac08443781e402e98f8d6efb58830ebebb8e424226da7b0d",
-      "bytes": 28337
+      "sha256": "cde984a5e350b867d9a2dbe460edbdce52540026ad30ff2ba340771ab67ee8ed",
+      "bytes": 28154
     },
     "badge.json": {
       "sha256": "a108e5cd938313cfee9c60519737e9df5717a72560b9f3b7c6d819bf41a80e63",
@@ -712,12 +693,12 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "bytes": 0
     },
-    "index/e3649a8524.json": {
-      "sha256": "1270cbf6ffe0359dbe8e17d5e7179459efdf8c6f00bb86ca158abcc854ee5a2f",
+    "index/c089f09b39.json": {
+      "sha256": "d92028c17effe84ea66d9ecfc9f7d63e7ba6c6c210dd17f6eb07d5c95965a19b",
       "bytes": 82524
     },
-    "history/20261210T131735Z-e3649a8524.json": {
-      "sha256": "1270cbf6ffe0359dbe8e17d5e7179459efdf8c6f00bb86ca158abcc854ee5a2f",
+    "history/20261213T115553Z-c089f09b39.json": {
+      "sha256": "d92028c17effe84ea66d9ecfc9f7d63e7ba6c6c210dd17f6eb07d5c95965a19b",
       "bytes": 82524
     }
   },
@@ -767,8 +748,8 @@
       "name": "挺好分享多仓",
       "enabled": true,
       "status": "degraded",
-      "sites": 430,
-      "parts": 4
+      "sites": 369,
+      "parts": 3
     },
     {
       "id": "gaotian",
@@ -807,7 +788,7 @@
       "name": "Clun在线",
       "enabled": true,
       "status": "healthy",
-      "sites": 93,
+      "sites": 92,
       "parts": 1
     },
     {
@@ -879,8 +860,8 @@
       "name": "小盒子多仓",
       "enabled": true,
       "status": "degraded",
-      "sites": 211,
-      "parts": 5
+      "sites": 150,
+      "parts": 4
     },
     {
       "id": "jwh-6fe13933",
@@ -927,7 +908,7 @@
       "name": "嗷呜2线",
       "enabled": true,
       "status": "healthy",
-      "sites": 86,
+      "sites": 87,
       "parts": 1
     },
     {
@@ -967,7 +948,7 @@
       "name": "肥猫.net",
       "enabled": true,
       "status": "healthy",
-      "sites": 41,
+      "sites": 40,
       "parts": 1
     },
     {
