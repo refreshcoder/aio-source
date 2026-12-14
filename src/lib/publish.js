@@ -15,6 +15,7 @@ import {
 import { VERSION } from '../version.js';
 import { credentialUrl, rewriteConfigCredentials } from './credentials.js';
 import { buildProfiles } from './profiles.js';
+import { writeServerlessArtifacts } from './serverless.js';
 
 const MANIFEST_SCHEMA = 1;
 
@@ -276,6 +277,15 @@ export async function publishArtifacts({ config, aggregate, sourceParts, sourceT
     await pruneDir(path.join(distDir, 'history'), settings.historyKeep);
   }
   await pruneDir(path.join(distDir, 'index'), Math.max(settings.historyKeep * 2, 20));
+
+  await writeServerlessArtifacts({
+    config,
+    status: finalStatus,
+    profiles: profiles.index,
+    tree: treeDoc,
+    multi,
+    publicBase,
+  });
 
   logger.info('已发布聚合配置', {
     buildId,

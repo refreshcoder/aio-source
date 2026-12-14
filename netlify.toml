@@ -1,0 +1,33 @@
+[build]
+  command = "TVBOXHUB_PUBLIC_BASE_URL=${URL:-https://aio-source.netlify.app} node src/cli.js build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/catalog"
+  to = "/api/catalog.json"
+  status = 200
+
+[[redirects]]
+  from = "/api/probe"
+  to = "/.netlify/functions/probe"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/refresh"
+  to = "/.netlify/functions/refresh"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/p/*"
+  to = "/.netlify/functions/p"
+  status = 200
+  force = true

@@ -67,6 +67,13 @@ export async function runSelfTest() {
     const aggregator = await new Aggregator({ config, logger, metrics }).init();
     const build = await aggregator.runOnce({ reason: 'selftest', force: true });
     add('构建完成', build.ok, build.error || `${build.status?.totals?.sites ?? 0} 站点`);
+    const serverlessCatalog = await readJsonIfExists(path.join(tmp, 'dist', 'api', 'catalog.json'));
+    const serverlessRuntime = await readJsonIfExists(path.join(tmp, 'dist', 'api', 'runtime.json'));
+    const serverlessConsole = await readFileIfExists(path.join(tmp, 'dist', 'console.html'));
+    const serverlessRedirects = await readFileIfExists(path.join(tmp, 'dist', '_redirects'));
+    add('serverless catalog', Array.isArray(serverlessCatalog?.entries) && serverlessCatalog.entries.length > 0);
+    add('serverless runtime', Boolean(serverlessRuntime?.publicBase !== undefined));
+    add('serverless console/redirects', Boolean(serverlessConsole && serverlessRedirects?.includes('/.netlify/functions/p')));
 
     server = createHubServer({ config, aggregator, logger, metrics });
     const address = await listen(server, { host: '127.0.0.1', port: 0 });
@@ -185,6 +192,22 @@ function extractZipEntry(zip, name) {
     offset += 46 + nameLength + extraLength + commentLength;
   }
   return null;
+}
+
+async function readJsonIfExists(file) {
+  try {
+    return JSON.parse(await fs.readFile(file, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+async function readFileIfExists(file) {
+  try {
+    return await fs.readFile(file, 'utf8');
+  } catch {
+    return null;
+  }
 }
 
 async function startUpstream(routes) {

@@ -533,7 +533,7 @@ https://raw.githubusercontent.com/<owner>/<repo>/publish/multi.json
 https://aio-source.netlify.app/tvbox.json
 ```
 
-静态站只包含 `tvbox.json` / `multi.json` / `home.json` / `sources` / `profiles` / jar，不包含动态 `/p`、`/console`、`/api/probe`；这些需要 Netlify Functions，见 [docs/NETLIFY.md](docs/NETLIFY.md)。
+Netlify 版本还用 Functions 提供 `/p`、`/console`、`/api/catalog` 和 `/api/probe`，见 [docs/NETLIFY.md](docs/NETLIFY.md)。
 
 > GitHub 的 cron 不保证准点，常见延迟 5–20 分钟；对“3 天级”更新足够。需要更实时请用常驻服务或手动触发 `workflow_dispatch`。
 
