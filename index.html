@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TVBox Hub</title>
+  <style>
+    body{margin:0;background:#090d14;color:#edf4ff;font-family:system-ui,sans-serif}
+    main{max-width:720px;margin:0 auto;padding:48px 20px}
+    h1{font-size:24px;margin:0 0 8px}
+    p{color:#8c9bb0;line-height:1.7}
+    a{color:#6ea0ff}
+    li{margin:10px 0;line-height:1.6}
+    code{background:#111823;border:1px solid #223042;border-radius:6px;padding:2px 6px}
+  </style>
+</head>
+<body>
+<main>
+  <h1>TVBox Hub</h1>
+  <p>静态聚合配置。构建产物由定时任务发布。</p>
+  <ul>
+    <li><a href="/tvbox.json">/tvbox.json</a> — 当前单仓配置</li>
+    <li><a href="/multi.json">/multi.json</a> — 多仓切换列表</li>
+    <li><a href="/home.json">/home.json</a> — 主页接口</li>
+    <li><a href="/console">/console</a> — 选择与控制台</li>
+    <li><a href="/profiles/index.json">/profiles/index.json</a> — 预设组合</li>
+    <li><a href="/sources/gaotian.json">/sources/gaotian.json</a> — 示例单仓</li>
+  </ul>
+  <p>动态选择器 <code>/p/&lt;token&gt;/tvbox.json</code> 和 <code>/p/&lt;token&gt;/home.json</code> 由 Netlify Functions 提供。</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>聚合控制台 · TVBox Hub</title>
+<style>
+  :root {
+    --bg: #090d14;
+    --panel: #111823;
+    --panel-2: #0c121b;
+    --line: #223042;
+    --text: #edf4ff;
+    --muted: #8c9bb0;
+    --accent: #5b8cff;
+    --accent-2: #7cc4ff;
+    --green: #52d6a4;
+    --amber: #f4bd63;
+    --red: #ff7b88;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: "PingFang SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif; }
+  body { min-height: 100vh; background:
+    radial-gradient(900px 500px at 10% -10%, #18315a55, transparent 60%),
+    radial-gradient(700px 400px at 100% 0%, #2b1d4d55, transparent 55%), var(--bg); }
+  a { color: var(--accent-2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 28px 22px 60px; }
+  header { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 22px; }
+  .logo { width: 46px; height: 46px; border-radius: 13px; background: linear-gradient(135deg, #6f8cff, #9d6cff); display: grid; place-items: center; font-weight: 800; letter-spacing: -.5px; box-shadow: 0 8px 24px #5b8cff33; }
+  h1 { font-size: 23px; margin: 0; letter-spacing: -.3px; }
+  .sub { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+  nav { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+  nav a { border: 1px solid var(--line); background: #0d1420; color: var(--muted); padding: 8px 12px; border-radius: 9px; font-size: 12.5px; }
+  nav a:hover { color: var(--text); border-color: #355078; text-decoration: none; }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .stat { background: linear-gradient(180deg, #131c29, #0e1520); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+  .stat .k { color: var(--muted); font-size: 12px; }
+  .stat .v { font-size: 22px; font-weight: 700; margin-top: 5px; }
+  .stat .v small { font-size: 12px; color: var(--muted); font-weight: 500; }
+  .profiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
+  .profile { background: #0e1622; border: 1px solid var(--line); border-radius: 12px; padding: 12px; min-height: 92px; display: flex; flex-direction: column; gap: 5px; }
+  .profile strong { font-size: 13px; }
+  .profile span { color: var(--muted); font-size: 11.5px; line-height: 1.5; flex: 1; }
+  .profile .actions { display: flex; gap: 6px; }
+  .profile button { flex: 1; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; align-items: start; }
+  .card { background: linear-gradient(180deg, #121b28, #0d141e); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .card-h { padding: 14px 16px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .card-h h2 { margin: 0; font-size: 14px; }
+  .card-b { padding: 14px 16px; }
+  .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  input[type="search"] { background: #0a111b; border: 1px solid var(--line); color: var(--text); border-radius: 9px; padding: 9px 12px; min-width: 210px; flex: 1; outline: none; }
+  input[type="search"]:focus { border-color: #3f66a2; }
+  button { background: #182436; color: var(--text); border: 1px solid #2a3d57; border-radius: 8px; padding: 8px 11px; font-size: 12px; cursor: pointer; }
+  button:hover { border-color: #486b9a; background: #1b2b41; }
+  button.primary { background: linear-gradient(135deg, #4e7cff, #7a66ff); border-color: transparent; font-weight: 650; }
+  button.primary:hover { filter: brightness(1.08); }
+  button.ghost { background: transparent; color: var(--muted); }
+  button.small { padding: 5px 8px; font-size: 11px; }
+  button:disabled { opacity: .5; cursor: wait; }
+  .seg { display: inline-flex; background: #0a111b; border: 1px solid var(--line); border-radius: 9px; padding: 3px; gap: 3px; }
+  .seg button { border: 0; background: transparent; color: var(--muted); padding: 6px 10px; border-radius: 7px; }
+  .seg button.on { background: #26395a; color: var(--text); }
+  .group { border-bottom: 1px solid #1a2637; }
+  .group:last-child { border-bottom: 0; }
+  .group-h { display: flex; align-items: center; gap: 9px; padding: 11px 16px; background: #0c1420; }
+  .group-h .name { font-weight: 650; font-size: 13px; }
+  .group-h .meta { color: var(--muted); font-size: 11.5px; }
+  .group-h .test { margin-left: auto; }
+  .group-b { padding: 5px 16px 9px 34px; }
+  .leaf { display: flex; align-items: center; gap: 9px; padding: 8px 0; border-bottom: 1px dashed #1a2637; }
+  .leaf:last-child { border-bottom: 0; }
+  .leaf label { flex: 1; display: flex; align-items: center; gap: 9px; cursor: pointer; min-width: 0; }
+  .leaf input { accent-color: var(--accent); width: 15px; height: 15px; flex: none; }
+  .leaf .leaf-name { font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .leaf .hint { color: var(--muted); font-size: 11px; }
+  .badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 999px; font-size: 10.5px; border: 1px solid transparent; white-space: nowrap; }
+  .badge.healthy { color: var(--green); background: #123127; border-color: #1c5845; }
+  .badge.degraded { color: var(--amber); background: #352a16; border-color: #66502a; }
+  .badge.failed { color: var(--red); background: #351a20; border-color: #642b36; }
+  .badge.unknown { color: var(--muted); background: #17202e; border-color: #29384d; }
+  .badge.recommended { color: var(--accent-2); background: #12233a; border-color: #284b75; }
+  .side { position: sticky; top: 18px; display: grid; gap: 14px; }
+  .side .card-b { display: grid; gap: 11px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.5px; }
+  .row .muted { color: var(--muted); }
+  .out { width: 100%; min-height: 76px; resize: vertical; background: #080e17; color: #cfe3ff; border: 1px solid var(--line); border-radius: 9px; padding: 10px; font: 11.5px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; word-break: break-all; }
+  .hint-box { color: var(--muted); font-size: 11.5px; line-height: 1.65; border-left: 2px solid #2b4464; padding-left: 9px; }
+  .empty { color: var(--muted); font-size: 12.5px; padding: 18px 0; text-align: center; }
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(12px); background: #162338; border: 1px solid #35527a; color: var(--text); padding: 10px 16px; border-radius: 10px; font-size: 12.5px; opacity: 0; pointer-events: none; transition: .18s; z-index: 20; max-width: 88vw; }
+  .toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .test-result { font-size: 11px; margin-top: 3px; }
+  .test-result.ok { color: var(--green); }
+  .test-result.bad { color: var(--red); }
+  .test-result.wait { color: var(--amber); }
+  @media (max-width: 1000px) {
+    main { grid-template-columns: 1fr; }
+    .side { position: static; }
+    .profiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 18px 12px 40px; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    nav { margin-left: 0; }
+    .profiles { grid-template-columns: 1fr; }
+    .group-b { padding-left: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">TV</div>
+    <div>
+      <h1>聚合控制台</h1>
+      <div class="sub">选择单仓或组合，生成可直接粘贴到 TVBox / 影视仓的配置地址</div>
+    </div>
+    <nav>
+      <a href="/">状态</a>
+      <a href="/tree">聚合树</a>
+      <a href="/tvbox.json">/tvbox.json</a>
+      <a href="/multi.json">/multi.json</a>
+    </nav>
+  </header>
+
+  <section class="stats" id="stats">
+    <div class="stat"><div class="k">当前构建</div><div class="v" id="stat-build">—</div></div>
+    <div class="stat"><div class="k">启用源 / 叶子</div><div class="v" id="stat-sources">—</div></div>
+    <div class="stat"><div class="k">可用站点</div><div class="v" id="stat-sites">—</div></div>
+    <div class="stat"><div class="k">健康 / 降级 / 失败</div><div class="v" id="stat-health">—</div></div>
+  </section>
+
+  <section class="profiles" id="profiles"></section>
+
+  <main>
+    <section class="card">
+      <div class="card-h">
+        <h2>选择单仓</h2>
+        <span class="badge unknown" id="selected-badge">已选 0</span>
+        <span class="meta" style="color:var(--muted);font-size:11.5px">数字为源站点数；叶子名来自多仓展开</span>
+      </div>
+      <div class="toolbar">
+        <input type="search" id="search" placeholder="搜索源 / 单仓…">
+        <div class="seg" id="mode">
+          <button data-mode="merged" class="on">合并单仓</button>
+          <button data-mode="multi">多仓切换</button>
+          <button data-mode="single">单仓直出</button>
+          <button data-mode="all">全源多仓</button>
+        </div>
+        <button class="ghost small" id="select-all">全选</button>
+        <button class="ghost small" id="select-clear">清空</button>
+        <button class="ghost small" id="select-healthy">只选健康</button>
+      </div>
+      <div id="sources"><div class="empty">正在加载目录…</div></div>
+    </section>
+
+    <aside class="side">
+      <section class="card">
+        <div class="card-h"><h2>生成配置地址</h2></div>
+        <div class="card-b">
+          <div class="row"><span class="muted">模式</span><strong id="mode-label">多仓组合</strong></div>
+          <div class="row"><span class="muted">已选</span><strong id="selected-count">0</strong></div>
+          <button class="primary" id="generate">生成地址</button>
+          <textarea class="out" id="output" readonly placeholder="点击「生成地址」后显示"></textarea>
+          <div class="row">
+            <button id="copy" disabled>复制</button>
+            <a id="open" href="#" target="_blank" rel="noreferrer"><button disabled id="open-btn">打开</button></a>
+          </div>
+          <div class="row">
+            <button id="copy-home" disabled>复制主页接口</button>
+            <span class="muted" style="font-size:11px">仅合并单仓生成</span>
+          </div>
+          <div class="hint-box">
+            「合并单仓」把选中的多个单仓合并成一个 `sites` 数组；「多仓切换」生成一个含多个 `urls` 的仓库列表；「单仓直出」只选一个叶子；「全源多仓」不需要勾选。<br>
+            合并会按 spider 兼容性取舍站点，跨 jar 的 `csp_*` 站点可能被排除；需要完整隔离时请用「多仓切换」。
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-h"><h2>测试源</h2></div>
+        <div class="card-b">
+          <div class="hint-box">
+            点击源右侧的「测试」会现场拉取一次并返回站点数/耗时，结果缓存 30 秒。测试不会修改当前发布配置。
+          </div>
+          <div class="row"><span class="muted">提示</span><span style="font-size:11.5px;color:var(--muted)">单次测试最长约 25 秒</span></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-h"><h2>预置配置档</h2></div>
+        <div class="card-b">
+          <div id="profile-list" class="hint-box">正在加载…</div>
+        </div>
+      </section>
+    </aside>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const state = {
+  catalog: null,
+  selected: new Set(),
+  mode: 'merged',
+  query: '',
+  generated: '',
+  homeUrl: '',
+};
+
+const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const badge = (status) => `<span class="badge ${esc(status || 'unknown')}">${esc(statusLabel(status))}</span>`;
+const statusLabel = (status) => ({ healthy: '正常', degraded: '降级', failed: '失败', recommended: '推荐' }[status] || '未知');
+
+function toast(message) {
+  const el = $('toast');
+  el.textContent = message;
+  el.classList.add('on');
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => el.classList.remove('on'), 2600);
+}
+
+async function load() {
+  try {
+    const response = await fetch('/api/catalog', { cache: 'no-store' });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    state.catalog = await response.json();
+    $('stat-build').textContent = state.catalog.buildId || '—';
+    $('stat-sources').innerHTML = `${state.catalog.totals.sources ?? 0} <small>/ ${state.catalog.totals.leaves ?? 0} 叶子</small>`;
+    $('stat-sites').innerHTML = `${state.catalog.totals.availableSites ?? state.catalog.totals.sites ?? 0} <small>站点</small>`;
+    $('stat-health').innerHTML = `${state.catalog.totals.healthy ?? 0} <small>/ ${state.catalog.totals.degraded ?? 0} / ${state.catalog.totals.failed ?? 0}</small>`;
+    renderProfiles();
+    renderSources();
+    updateSelectionUi();
+  } catch (error) {
+    $('sources').innerHTML = `<div class="empty">目录加载失败：${esc(error.message)}</div>`;
+  }
+}
+
+function renderProfiles() {
+  const box = $('profiles');
+  const list = state.catalog?.profiles || [];
+  if (!list.length) {
+    box.innerHTML = '<div class="empty" style="grid-column:1/-1">暂无预置配置档，先完成一次构建</div>';
+    return;
+  }
+  box.innerHTML = list.map((profile) => `
+    <div class="profile">
+      <strong>${esc(profile.name)}</strong>
+      <span>${esc(profile.description || '')}<br>${profile.count} 个入口</span>
+      <div class="actions">
+        <button class="small" data-profile-copy="${esc(profile.id)}">复制</button>
+        <a href="/profiles/${esc(profile.id)}.json" target="_blank" rel="noreferrer"><button class="small">打开</button></a>
+      </div>
+    </div>
+  `).join('');
+  $('profile-list').innerHTML = list.map((profile) => `
+    <div style="margin-bottom:7px"><a href="/profiles/${esc(profile.id)}.json" target="_blank" rel="noreferrer">${esc(profile.name)}</a>
+    <span style="color:var(--muted)"> · ${profile.count} 个</span></div>
+  `).join('');
+  document.querySelectorAll('[data-profile-copy]').forEach((button) => {
+    button.addEventListener('click', () => copyText(`${location.origin}/profiles/${button.dataset.profileCopy}.json`));
+  });
+}
+
+function sourceStatus(sourceId) {
+  return (state.catalog?.sources || []).find((source) => source.id === sourceId);
+}
+
+function renderSources() {
+  const box = $('sources');
+  const groups = state.catalog?.sources || [];
+  const entries = new Map((state.catalog?.entries || []).map((entry) => [entry.id, entry]));
+  if (!groups.length) {
+    box.innerHTML = '<div class="empty">没有可用的源目录</div>';
+    return;
+  }
+  const html = [];
+  for (const group of groups) {
+    const leaves = (group.leaves || []).map((id) => entries.get(id)).filter((entry) => entry && entry.selectable);
+    if (!leaves.length) continue;
+    const query = state.query.toLowerCase();
+    const visible = leaves.filter((leaf) => !query || `${leaf.name} ${leaf.sourceName}`.toLowerCase().includes(query));
+    if (!visible.length) continue;
+    html.push(`
+      <div class="group" data-source="${esc(group.id)}">
+        <div class="group-h">
+          ${badge(group.status)}
+          <span class="name">${esc(group.name)}</span>
+          <span class="meta">${group.sites || 0} 站点 · P${group.priority || 0} · ${group.leaves.length} 叶子</span>
+          <button class="small test" data-test="${esc(group.id)}">测试</button>
+        </div>
+        <div class="group-b">
+          ${visible.map((leaf) => `
+            <div class="leaf">
+              <label>
+                <input type="checkbox" data-id="${esc(leaf.id)}" ${state.selected.has(leaf.id) ? 'checked' : ''} ${state.mode === 'all' ? 'disabled' : ''}>
+                <span class="leaf-name">${esc(leaf.name)}</span>
+              </label>
+              <span class="hint">${leaf.sites ? `${leaf.sites} 站点` : ''}</span>
+            </div>
+          `).join('')}
+          <div class="test-result" data-result="${esc(group.id)}"></div>
+        </div>
+      </div>
+    `);
+  }
+  box.innerHTML = html.join('') || '<div class="empty">没有匹配的单仓</div>';
+  box.querySelectorAll('input[data-id]').forEach((input) => {
+    input.addEventListener('change', () => {
+      if (input.checked) state.selected.add(input.dataset.id);
+      else state.selected.delete(input.dataset.id);
+      updateSelectionUi();
+    });
+  });
+  box.querySelectorAll('[data-test]').forEach((button) => {
+    button.addEventListener('click', () => testSource(button.dataset.test, button));
+  });
+}
+
+function updateSelectionUi() {
+  const selected = state.selected.size;
+  $('selected-badge').textContent = `已选 ${selected}`;
+  $('selected-count').textContent = String(selected);
+  $('mode-label').textContent = { merged: '合并单仓', multi: '多仓切换', single: '单仓直出', all: '全源多仓' }[state.mode];
+  $('selected-badge').className = `badge ${selected ? 'recommended' : 'unknown'}`;
+  document.querySelectorAll('#mode button').forEach((button) => button.classList.toggle('on', button.dataset.mode === state.mode));
+  document.querySelectorAll('input[data-id]').forEach((input) => {
+    input.disabled = state.mode === 'all';
+    input.checked = state.selected.has(input.dataset.id);
+  });
+}
+
+function setMode(mode) {
+  state.mode = mode;
+  if (mode === 'single' && state.selected.size > 1) {
+    const first = [...state.selected][0];
+    state.selected = new Set([first]);
+    toast('单仓模式只保留第一个选择');
+    renderSources();
+  }
+  updateSelectionUi();
+}
+
+function b64url(value) {
+  const bytes = new TextEncoder().encode(value);
+  let binary = '';
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+}
+
+function generate() {
+  if (state.mode !== 'all' && state.selected.size === 0) {
+    toast('至少选择一个单仓');
+    return;
+  }
+  if (state.mode === 'single' && state.selected.size !== 1) {
+    toast('单仓直出需要且只能选择一个单仓');
+    return;
+  }
+  const payload = {
+    v: 1,
+    m: state.mode,
+    s: state.mode === 'all' ? [] : [...state.selected],
+  };
+  const token = b64url(JSON.stringify(payload));
+  state.generated = `${location.origin}/p/${token}/tvbox.json`;
+  state.homeUrl = state.mode === 'merged'
+    ? `${location.origin}/p/${token}/home.json`
+    : '';
+  $('output').value = state.generated;
+  $('copy').disabled = false;
+  $('open-btn').disabled = false;
+  $('open').href = state.generated;
+  $('copy-home').disabled = !state.homeUrl;
+  toast(state.mode === 'merged' ? '已生成合并单仓 + 主页接口' : '已生成配置地址');
+}
+
+async function copyText(text) {
+  if (!text) return toast('还没有生成地址');
+  try {
+    await navigator.clipboard.writeText(text);
+    toast('已复制');
+  } catch {
+    const area = document.createElement('textarea');
+    area.value = text;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand('copy');
+    area.remove();
+    toast('已复制');
+  }
+}
+
+async function testSource(sourceId, button) {
+  const result = [...document.querySelectorAll('[data-result]')].find((node) => node.dataset.result === sourceId);
+  button.disabled = true;
+  button.textContent = '测试中…';
+  if (result) {
+    result.className = 'test-result wait';
+    result.textContent = '正在拉取上游…';
+  }
+  try {
+    const response = await fetch(`/api/probe?source=${encodeURIComponent(sourceId)}`, { cache: 'no-store' });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || `HTTP ${response.status}`);
+    if (result) {
+      result.className = `test-result ${data.ok ? 'ok' : 'bad'}`;
+      result.textContent = data.ok
+        ? `正常 · ${data.sites || 0} 站点 · ${data.parts || 0} 仓 · ${data.latencyMs ?? '—'}ms`
+        : `失败 · ${data.error || '未知错误'}`;
+    }
+    button.textContent = data.ok ? '正常' : '失败';
+  } catch (error) {
+    if (result) {
+      result.className = 'test-result bad';
+      result.textContent = `测试失败：${error.message}`;
+    }
+    button.textContent = '测试';
+  } finally {
+    button.disabled = false;
+  }
+}
+
+document.querySelectorAll('#mode button').forEach((button) => {
+  button.addEventListener('click', () => setMode(button.dataset.mode));
+});
+$('select-all').addEventListener('click', () => {
+  if (state.mode === 'all') return toast('全源模式不需要勾选');
+  for (const entry of state.catalog?.entries || []) if (entry.selectable) state.selected.add(entry.id);
+  if (state.mode === 'single' && state.selected.size > 1) state.selected = new Set([[...state.selected][0]]);
+  renderSources();
+  updateSelectionUi();
+});
+$('select-clear').addEventListener('click', () => {
+  state.selected.clear();
+  renderSources();
+  updateSelectionUi();
+});
+$('select-healthy').addEventListener('click', () => {
+  const healthy = new Set((state.catalog?.sources || []).filter((source) => source.status === 'healthy').map((source) => source.id));
+  state.selected = new Set((state.catalog?.entries || []).filter((entry) => entry.selectable && healthy.has(entry.sourceId)).map((entry) => entry.id));
+  if (state.mode === 'single' && state.selected.size > 1) state.selected = new Set([[...state.selected][0]]);
+  renderSources();
+  updateSelectionUi();
+});
+$('search').addEventListener('input', (event) => {
+  state.query = event.target.value;
+  renderSources();
+});
+$('generate').addEventListener('click', generate);
+$('copy').addEventListener('click', () => copyText(state.generated));
+$('copy-home').addEventListener('click', () => copyText(state.homeUrl));
+load();
+</script>
+</body>
+</html>

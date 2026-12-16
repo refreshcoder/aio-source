@@ -1,0 +1,5 @@
+/api/catalog /api/catalog.json 200
+/api/probe /.netlify/functions/probe 200!
+/api/refresh /.netlify/functions/refresh 200!
+/p/* /.netlify/functions/p 200!
+/console /console.html 200
