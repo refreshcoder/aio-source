@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "generator": "tvbox-hub",
   "version": "0.1.0",
-  "buildId": "40a7a37e1b",
-  "generatedAt": "2026-12-19T04:04:22.963Z",
+  "buildId": "fd20e6093f",
+  "generatedAt": "2026-12-22T05:45:25.120Z",
   "contentHash": "8134abafa91432b3e878e1a021effbb26048e715b8423b9e67719f8f0db31191",
   "payloadHash": "c10b4cb1c541d1f99036ef8df286ee12e1b6d00257fd0c93577059626ce838ae",
   "changed": true,
@@ -27,7 +27,7 @@
     "mode": "single",
     "multiMode": "leaves",
     "sites": 297,
-    "availableSites": 3705,
+    "availableSites": 3745,
     "leaves": 49,
     "homeSections": 6,
     "parses": 11,
@@ -62,10 +62,10 @@
         ]
       },
       {
-        "id": "oss4liview.moji.com/thd_file/2026/12/18/2dc2895ed77d94cfb368acd4bae8cde7.jpg",
-        "spider": "http://oss4liview.moji.com/thd_file/2026/12/18/2dc2895ed77d94cfb368acd4bae8cde7.jpg;md5;eccfaa9c5738fe1b4941586f8558416b",
-        "sites": 291,
-        "dependentSites": 291,
+        "id": "oss4liview.moji.com/thd_file/2026/12/21/57382087446faf222ef9918d16378baa.jpg",
+        "spider": "http://oss4liview.moji.com/thd_file/2026/12/21/57382087446faf222ef9918d16378baa.jpg;md5;d972360452f7c9599f9d5a2f4fa6471f",
+        "sites": 294,
+        "dependentSites": 294,
         "chosen": false,
         "sources": [
           "jwh-2deb7db8",
@@ -104,6 +104,16 @@
         ]
       },
       {
+        "id": "www.cttv.vip/ys/jar/ctyl.jar",
+        "spider": "https://www.cttv.vip/ys/jar/ctyl.jar",
+        "sites": 163,
+        "dependentSites": 109,
+        "chosen": false,
+        "sources": [
+          "cttv"
+        ]
+      },
+      {
         "id": "raw.githubusercontent.com/yw88075/tvbox/main/hechengchaxiu.jar",
         "spider": "https://raw.githubusercontent.com/yw88075/tvbox/main/HeChengChaXiu.jar",
         "sites": 151,
@@ -111,16 +121,6 @@
         "chosen": false,
         "sources": [
           "yw"
-        ]
-      },
-      {
-        "id": "www.cttv.vip/ys/jar/ctyl.jar",
-        "spider": "https://www.cttv.vip/ys/jar/ctyl.jar",
-        "sites": 125,
-        "dependentSites": 78,
-        "chosen": false,
-        "sources": [
-          "cttv"
         ]
       },
       {
@@ -166,16 +166,6 @@
         ]
       },
       {
-        "id": "clun.top/pg.jar",
-        "spider": "https://clun.top/pg.jar",
-        "sites": 101,
-        "dependentSites": 20,
-        "chosen": false,
-        "sources": [
-          "clun"
-        ]
-      },
-      {
         "id": "jihulab.com/yoursmile66/tvbox/-/raw/main/yoursmile.jar",
         "spider": "https://jihulab.com/yoursmile66/TVBox/-/raw/main/Yoursmile.jar;md5;2fe20a9210f68dec7863a0b31a2b85d4",
         "sites": 100,
@@ -183,6 +173,16 @@
         "chosen": false,
         "sources": [
           "jwh-20553160"
+        ]
+      },
+      {
+        "id": "clun.top/pg.jar",
+        "spider": "https://clun.top/pg.jar",
+        "sites": 100,
+        "dependentSites": 20,
+        "chosen": false,
+        "sources": [
+          "clun"
         ]
       },
       {
@@ -321,8 +321,8 @@
         ]
       },
       {
-        "id": "gitee.com/xiayede/tvbox/raw/master/spider.jar",
-        "spider": "https://gitee.com/xiayede/tvbox/raw/master/spider.jar",
+        "id": "11405.kstore.space/xiaye/js/spider.jar",
+        "spider": "https://11405.kstore.space/xiaye/js/spider.jar",
         "sites": 46,
         "dependentSites": 31,
         "chosen": false,
@@ -331,8 +331,8 @@
         ]
       },
       {
-        "id": "img2.gelonghui.com/library/e8e98-1943892b-5e65-47df-a8e0-5e11db6adde1.png",
-        "spider": "https://img2.gelonghui.com/library/e8e98-1943892b-5e65-47df-a8e0-5e11db6adde1.png;md5;e8e98bebfbddd850cf4e8cff101c3e58‎",
+        "id": "img2.gelonghui.com/library/2e31d-a1b808f2-ce56-45fc-9747-9dc825f41d63.png",
+        "spider": "https://img2.gelonghui.com/library/2e31d-a1b808f2-ce56-45fc-9747-9dc825f41d63.png;md5;2e31d0d5a96f6af940d1e9f6d926b169",
         "sites": 43,
         "dependentSites": 42,
         "chosen": false,
@@ -453,8 +453,8 @@
       "bytes": 57733
     },
     "sources/wangerxiao.json": {
-      "sha256": "7be2aa1f658abb8f65c4a71d8e85edc745395aa642c7dec5dfc2b53a621c834b",
-      "bytes": 18190
+      "sha256": "f6ae68e09ee2a6545b641881883da5a0331d97e3913a4d36c84c9f54d2173b1a",
+      "bytes": 18316
     },
     "sources/4k.json": {
       "sha256": "2fe288581dd361c17311fb673a43f5fc6ac77985e72909243b7778b330d86e39",
@@ -501,8 +501,8 @@
       "bytes": 30688
     },
     "sources/clun.json": {
-      "sha256": "85980695ddc79d5a5d1c1a9d6bf76fcf49914593c61991a60e988cfaefd67e1d",
-      "bytes": 22911
+      "sha256": "b3adb162c84bfd8f9d455aee5c58db557965334376945608f330e438ec20ffa5",
+      "bytes": 22799
     },
     "sources/bh.json": {
       "sha256": "44747928b93178fadde00d2ea00f9c714c69a21f760ee3579aa7f35112fd1d50",
@@ -517,8 +517,8 @@
       "bytes": 34761
     },
     "sources/cttv.json": {
-      "sha256": "ec521598e848c1bd886a38202ead6e94bc1f19e9825f540ba76dfdb987c11c34",
-      "bytes": 30185
+      "sha256": "cba4c13773ca7bac4ccf77f5cf6f83d83d6efa4edf78f71fc3e78446351a3ad3",
+      "bytes": 41810
     },
     "sources/xyq.json": {
       "sha256": "b0e0d1233720dfd096d9096ecc53440b1f3688b0d30325aba673f72e49daae1d",
@@ -529,8 +529,8 @@
       "bytes": 11611
     },
     "sources/xiaye.json": {
-      "sha256": "3395f7af54a102223ba30d12d04e12874fdffbeb69d7f41d0b71602410d9af06",
-      "bytes": 13197
+      "sha256": "d750929e191cd6601b9e370d21ec9de52898733f5922eaf3b1dc52e5fc8887eb",
+      "bytes": 13190
     },
     "sources/kai.json": {
       "sha256": "2123156c2e3894db3fe50b766d63011d0e94bda76225dbb1621e4f9695f3f582",
@@ -573,12 +573,12 @@
       "bytes": 34978
     },
     "sources/jwh-2deb7db8.json": {
-      "sha256": "f888cfb4a3736d2ac255a5b97d5981945bce5936d0f029393a8c11e3f6faa50b",
-      "bytes": 18226
+      "sha256": "8be0ae96e6fc27b9d8f6c34422c2075b8e814e35c1d5d8362b833c6e2228542e",
+      "bytes": 18352
     },
     "sources/jwh-9900cbf9.json": {
-      "sha256": "18059dadded8c4dc1d7b811a3089dcc516962376d1254cb5f09454c11e8f00fc",
-      "bytes": 18208
+      "sha256": "47cb005d21c07051a5127207e3faac57b7b14b473ce4a2f4e9e5432f60d4a928",
+      "bytes": 18334
     },
     "sources/jwh-a47397e2.json": {
       "sha256": "5ffe7b4c04d4f8c5feb0afc7deed3411035422d25717201c9d58a2809eeb2ae5",
@@ -601,8 +601,8 @@
       "bytes": 10318
     },
     "sources/jwh-12befabf.json": {
-      "sha256": "9ed024e3b526e645dd44bc7dc62e8ff8ec1c7cdcb8012a513e2eba5e3564c395",
-      "bytes": 12997
+      "sha256": "8e7aa2f976476510456cc5dbc92bd5938a76318e4ac29a80e4fa316bab543b72",
+      "bytes": 12994
     },
     "sources/jwh-9955aecf.json": {
       "sha256": "9ddfde6ff96744ae1ebe0569e2ac68d4865e8d6768a0c6fd5968aae1959eb20e",
@@ -665,11 +665,11 @@
       "bytes": 96
     },
     "profiles/fast.json": {
-      "sha256": "8261511d01504691c1e61b951f9ac0cf5c1eea5255640662e321fa0277cb4a09",
-      "bytes": 911
+      "sha256": "52ba9bbf4c92561d6f4378f8fa5eb706a2ef85e1bbf69af8419f8322f9c35243",
+      "bytes": 924
     },
     "profiles/index.json": {
-      "sha256": "c765ecb0c9e7944263f9bae90dd840bdb98bf50622fde7c4bca0ee33d77e036f",
+      "sha256": "a52f3646656cb2cba4949b74b2f8bbcffd67d4d6da41eec77a7ee5a14fb97ac1",
       "bytes": 915
     },
     "hub.jar": {
@@ -685,24 +685,24 @@
       "bytes": 5086
     },
     "tree.json": {
-      "sha256": "4e9ae743df1d599d5bd3d4119be5b9ba4e2d63aa01cb92a7c1239d9d77f41fef",
-      "bytes": 67983
+      "sha256": "ea6badebc43319b08963cca4a2fdeba1ec2e911ca84bff4bfdea5ccc31dbebf1",
+      "bytes": 67869
     },
     "home.json": {
-      "sha256": "8eeb3b4063ecf424087520e622898a91c48894a47596c03e61687ae75f6e8cc7",
+      "sha256": "351b319a54336e9c655e8416649d976e7b667f7b1d09b9082e6bbb465cbbd80a",
       "bytes": 8812
     },
     "tvbox.json": {
-      "sha256": "0bc935fc747a28036041f0d4cde94334576b021d6389173bc0cd252875ea2e04",
+      "sha256": "d29fe76289732006540b8b7f54bcc55a59141ff18307f0b4d2b20267b18c4a05",
       "bytes": 82524
     },
     "tvbox.pretty.json": {
-      "sha256": "2ec023fbb26277e5c1bfe600e281fef2586319712fbf685864707cfb796a3341",
+      "sha256": "f18f7caf5bc8917c080a6bdb6586118ebd27563c7e2d77c23de68c9e1a9edcf5",
       "bytes": 106251
     },
     "status.json": {
-      "sha256": "f19c5933c5ab5d0aff39ff63194452d5972d455e1b27650df056dbb2e9508bba",
-      "bytes": 28446
+      "sha256": "feab462e92062c1bb4dbf611f602801d11f0c8b7e2f73b2ba11b483aed57beb8",
+      "bytes": 28420
     },
     "badge.json": {
       "sha256": "a108e5cd938313cfee9c60519737e9df5717a72560b9f3b7c6d819bf41a80e63",
@@ -712,12 +712,12 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "bytes": 0
     },
-    "index/40a7a37e1b.json": {
-      "sha256": "0bc935fc747a28036041f0d4cde94334576b021d6389173bc0cd252875ea2e04",
+    "index/fd20e6093f.json": {
+      "sha256": "d29fe76289732006540b8b7f54bcc55a59141ff18307f0b4d2b20267b18c4a05",
       "bytes": 82524
     },
-    "history/20261219T040422Z-40a7a37e1b.json": {
-      "sha256": "0bc935fc747a28036041f0d4cde94334576b021d6389173bc0cd252875ea2e04",
+    "history/20261222T054525Z-fd20e6093f.json": {
+      "sha256": "d29fe76289732006540b8b7f54bcc55a59141ff18307f0b4d2b20267b18c4a05",
       "bytes": 82524
     }
   },
@@ -743,7 +743,7 @@
       "name": "王二小",
       "enabled": true,
       "status": "healthy",
-      "sites": 97,
+      "sites": 98,
       "parts": 1
     },
     {
@@ -807,7 +807,7 @@
       "name": "Clun在线",
       "enabled": true,
       "status": "healthy",
-      "sites": 101,
+      "sites": 100,
       "parts": 1
     },
     {
@@ -839,7 +839,7 @@
       "name": "刺桐娱乐",
       "enabled": true,
       "status": "healthy",
-      "sites": 125,
+      "sites": 163,
       "parts": 1
     },
     {
@@ -911,7 +911,7 @@
       "name": "王二小备用",
       "enabled": true,
       "status": "healthy",
-      "sites": 97,
+      "sites": 98,
       "parts": 1
     },
     {
@@ -919,7 +919,7 @@
       "name": "牛二线路",
       "enabled": true,
       "status": "healthy",
-      "sites": 97,
+      "sites": 98,
       "parts": 1
     },
     {
