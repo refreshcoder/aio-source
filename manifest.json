@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "generator": "tvbox-hub",
   "version": "0.1.0",
-  "buildId": "fd20e6093f",
-  "generatedAt": "2026-12-22T05:45:25.120Z",
+  "buildId": "052ece00bd",
+  "generatedAt": "2026-12-25T04:51:54.268Z",
   "contentHash": "8134abafa91432b3e878e1a021effbb26048e715b8423b9e67719f8f0db31191",
   "payloadHash": "c10b4cb1c541d1f99036ef8df286ee12e1b6d00257fd0c93577059626ce838ae",
   "changed": true,
@@ -20,15 +20,15 @@
   },
   "totals": {
     "sources": 42,
-    "healthy": 40,
+    "healthy": 35,
     "degraded": 2,
-    "failed": 0,
+    "failed": 5,
     "unknown": 0,
     "mode": "single",
     "multiMode": "leaves",
     "sites": 297,
-    "availableSites": 3745,
-    "leaves": 49,
+    "availableSites": 3505,
+    "leaves": 41,
     "homeSections": 6,
     "parses": 11,
     "lives": 2,
@@ -41,6 +41,18 @@
     "chosen": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/jar/pg.jar",
     "group": "raw.githubusercontent.com/gaotianliuyun/gao/master/jar/pg.jar",
     "groups": [
+      {
+        "id": "oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg",
+        "spider": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
+        "sites": 297,
+        "dependentSites": 297,
+        "chosen": false,
+        "sources": [
+          "jwh-2deb7db8",
+          "jwh-9900cbf9",
+          "wangerxiao"
+        ]
+      },
       {
         "id": "gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/jar/pg.jar",
         "spider": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/jar/pg.jar;md5;dffec63fb83a2b31b8606bd4bf6bead9",
@@ -59,18 +71,6 @@
         "chosen": true,
         "sources": [
           "gaotian"
-        ]
-      },
-      {
-        "id": "oss4liview.moji.com/thd_file/2026/12/21/57382087446faf222ef9918d16378baa.jpg",
-        "spider": "http://oss4liview.moji.com/thd_file/2026/12/21/57382087446faf222ef9918d16378baa.jpg;md5;d972360452f7c9599f9d5a2f4fa6471f",
-        "sites": 294,
-        "dependentSites": 294,
-        "chosen": false,
-        "sources": [
-          "jwh-2deb7db8",
-          "jwh-9900cbf9",
-          "wangerxiao"
         ]
       },
       {
@@ -168,8 +168,8 @@
       {
         "id": "jihulab.com/yoursmile66/tvbox/-/raw/main/yoursmile.jar",
         "spider": "https://jihulab.com/yoursmile66/TVBox/-/raw/main/Yoursmile.jar;md5;2fe20a9210f68dec7863a0b31a2b85d4",
-        "sites": 100,
-        "dependentSites": 99,
+        "sites": 101,
+        "dependentSites": 100,
         "chosen": false,
         "sources": [
           "jwh-20553160"
@@ -194,17 +194,6 @@
         "sources": [
           "thdjk",
           "tinghao"
-        ]
-      },
-      {
-        "id": "files.zohopublic.com.cn/public/workdrive-public/download/gd5ic01b6d4922692401eac6018178d033d06",
-        "spider": "https://files.zohopublic.com.cn/public/workdrive-public/download/gd5ic01b6d4922692401eac6018178d033d06",
-        "sites": 94,
-        "dependentSites": 74,
-        "chosen": false,
-        "sources": [
-          "jwh-ae850d14",
-          "xhztv-dc"
         ]
       },
       {
@@ -235,18 +224,6 @@
         "chosen": false,
         "sources": [
           "jwh-400992d0"
-        ]
-      },
-      {
-        "id": "home.jundie.top:81/jar/top98_1.jar",
-        "spider": "http://home.jundie.top:81/jar/top98_1.jar",
-        "sites": 72,
-        "dependentSites": 66,
-        "chosen": false,
-        "sources": [
-          "jwh-da03bfce",
-          "tinghao",
-          "xhztv-dc"
         ]
       },
       {
@@ -301,8 +278,8 @@
         ]
       },
       {
-        "id": "xiuxiu-pro-new.meitudata.com/posters/5312ec01c85c9bf9c6c4f39260520c5d.jpg",
-        "spider": "https://xiuxiu-pro-new.meitudata.com/posters/5312ec01c85c9bf9c6c4f39260520c5d.jpg;md5;59126ce800be5972d1d4864b024aaabb",
+        "id": "xiuxiu-pro-new.meitudata.com/posters/f416b8c754c5fd75b8848d0081b4d821.jpg",
+        "spider": "https://xiuxiu-pro-new.meitudata.com/posters/f416b8c754c5fd75b8848d0081b4d821.jpg;md5;9d27dfc2e257edd2f1a0f34a115be155",
         "sites": 49,
         "dependentSites": 46,
         "chosen": false,
@@ -338,27 +315,6 @@
         "chosen": false,
         "sources": [
           "jwh-12befabf"
-        ]
-      },
-      {
-        "id": "img2.gelonghui.com/library/3f9b9-de4a5d2c-7fea-4d70-8a85-79be6c379621.png",
-        "spider": "https://img2.gelonghui.com/library/3f9b9-de4a5d2c-7fea-4d70-8a85-79be6c379621.png;md5;3f9b9cac793a3e9b818131c8a7208800",
-        "sites": 40,
-        "dependentSites": 39,
-        "chosen": false,
-        "sources": [
-          "feimao"
-        ]
-      },
-      {
-        "id": "zhangqun1818.serv00.net/zq/pro.jar",
-        "spider": "http://zhangqun1818.serv00.net/zq/pro.jar?md5=007dddc1aedbbe022544d0fa13d11c92",
-        "sites": 38,
-        "dependentSites": 12,
-        "chosen": false,
-        "sources": [
-          "jwh-75795525",
-          "jwh-cef07a33"
         ]
       },
       {
@@ -444,17 +400,13 @@
     ]
   },
   "files": {
-    "sources/feimao.json": {
-      "sha256": "53aba3c8f74ed903839141e33f3e5506579ebda3cc7fe64affcf0a52b18d7883",
-      "bytes": 12455
-    },
     "sources/laoliubei.json": {
       "sha256": "3cfc726bba148610b411577ed15f26bba1acb89ad0d215f094714088278bcf2b",
       "bytes": 57733
     },
     "sources/wangerxiao.json": {
-      "sha256": "f6ae68e09ee2a6545b641881883da5a0331d97e3913a4d36c84c9f54d2173b1a",
-      "bytes": 18316
+      "sha256": "f534862c2ec162afee81b441ff1ca436b3cc85d3044a32484102d9ad3029adc3",
+      "bytes": 18439
     },
     "sources/4k.json": {
       "sha256": "2fe288581dd361c17311fb673a43f5fc6ac77985e72909243b7778b330d86e39",
@@ -472,17 +424,13 @@
       "sha256": "90aa1350626dc5a9b6dffda2d516a6aefab31bc737b8fc80c805100755528c37",
       "bytes": 24021
     },
-    "sources/tinghao/part-49ae-3-49ae.json": {
-      "sha256": "1273bbebf9fb1304bd4fa9466f2d7c66e9d935ec6a75a118c752d0235e89390d",
-      "bytes": 12193
-    },
-    "sources/tinghao/part-62d0-4-62d0.json": {
+    "sources/tinghao/part-62d0-3-62d0.json": {
       "sha256": "51dfd5d5e07c0f27bba8f3877d7dc80f38b598c9d9cd9d512a0242252de25eb2",
       "bytes": 90658
     },
     "sources/tinghao.json": {
-      "sha256": "6537fc190acb6f1684306fa04b2a4c69b0edf5b0f86d0d09c989a2b896c119eb",
-      "bytes": 430
+      "sha256": "e5101329c353c40e51e3d2eb63a57008457ec01c5243de3abc5c3b16e001fb26",
+      "bytes": 325
     },
     "sources/gaotian.json": {
       "sha256": "9cd27968c4efb6aa963c472216de53080c75f2a1b8e32bcff2fb753910df876d",
@@ -497,8 +445,8 @@
       "bytes": 45853
     },
     "sources/bbm.json": {
-      "sha256": "e657d5d0536791454fc60234c9fc396824f294011ef62d72dc2f102b2bd445dc",
-      "bytes": 30688
+      "sha256": "56969cade551b375f8c3a81c28fbd390f8c39bf10de55479afb9c36726274e7a",
+      "bytes": 30472
     },
     "sources/clun.json": {
       "sha256": "b3adb162c84bfd8f9d455aee5c58db557965334376945608f330e438ec20ffa5",
@@ -540,25 +488,17 @@
       "sha256": "116e48342e2d3754830d54aa98d25096c70505c3a924c63b83cdda4e9d8f4862",
       "bytes": 19311
     },
-    "sources/xhztv-dc/part-61c8-2-61c8.json": {
-      "sha256": "379b3769aa8bdb22f6ef5c4731f4c7390e6afbb1b9409c621b2e947a1c7a6f5f",
-      "bytes": 12175
-    },
-    "sources/xhztv-dc/part-9b02-3-9b02.json": {
+    "sources/xhztv-dc/part-9b02-2-9b02.json": {
       "sha256": "3bf1f0210ade3fc6871ad6fb79396dfe223c97014759b6a2feded376c8e2e400",
       "bytes": 6971
     },
-    "sources/xhztv-dc/part-00a4-4-00a4.json": {
+    "sources/xhztv-dc/part-00a4-3-00a4.json": {
       "sha256": "0002ce8f6281f7b0987d7cc41015dfef8b6d2f317f9dd06bf9dc06bc89500a64",
       "bytes": 24003
     },
-    "sources/xhztv-dc/dxawi-5-e437.json": {
-      "sha256": "938c4d6f5f5d0c955634b86ef1284607041813c75871541548080e03c5d4a7e1",
-      "bytes": 10285
-    },
     "sources/xhztv-dc.json": {
-      "sha256": "bff6037ec9a308e997762e22d4ff784219b1b03b745634861454a72f5f45c19d",
-      "bytes": 511
+      "sha256": "748bc0a98de1ba8c1cc1c09c57eb56d284ae88f23b2827ad6b6e7fccf8d352ad",
+      "bytes": 316
     },
     "sources/jwh-6fe13933.json": {
       "sha256": "7a738941b44c746baf9f428cb3feecbb4015189705a1fbef685a8077458dc8a9",
@@ -569,16 +509,16 @@
       "bytes": 32916
     },
     "sources/jwh-20553160.json": {
-      "sha256": "c93d8ad21a893df762de8b76b2ec75b8880df673945e91d49e5e2a98964b91f7",
-      "bytes": 34978
+      "sha256": "558ca8f1aa422e64a330d3a46a5b86ab4de6ce88f92092661e23438957e13204",
+      "bytes": 35146
     },
     "sources/jwh-2deb7db8.json": {
-      "sha256": "8be0ae96e6fc27b9d8f6c34422c2075b8e814e35c1d5d8362b833c6e2228542e",
-      "bytes": 18352
+      "sha256": "a13e4a872bfd3f8942cc7543a8a07fd1a9a1c293b44cd894ade14ae868a4b0c3",
+      "bytes": 18475
     },
     "sources/jwh-9900cbf9.json": {
-      "sha256": "47cb005d21c07051a5127207e3faac57b7b14b473ce4a2f4e9e5432f60d4a928",
-      "bytes": 18334
+      "sha256": "7935dd7ee2a16755fe6260b68d9013320694e0004d1116a9e4193878492cc136",
+      "bytes": 18457
     },
     "sources/jwh-a47397e2.json": {
       "sha256": "5ffe7b4c04d4f8c5feb0afc7deed3411035422d25717201c9d58a2809eeb2ae5",
@@ -593,12 +533,8 @@
       "bytes": 15843
     },
     "sources/jwh-108118ef.json": {
-      "sha256": "b467934ba2078e4f07ff3e41c6fd6b571aa58a93d286fc6ae9f00c58f869ed2e",
-      "bytes": 12019
-    },
-    "sources/jwh-ae850d14.json": {
-      "sha256": "0e267a9c191eebf8d08fb8877901e7876cde28c7bcbd8ed940ace01580e6e3de",
-      "bytes": 10318
+      "sha256": "af08fc7372c1455b5c519c726051789dbfff8868f7e7ea4fac777868698d42b5",
+      "bytes": 12021
     },
     "sources/jwh-12befabf.json": {
       "sha256": "8e7aa2f976476510456cc5dbc92bd5938a76318e4ac29a80e4fa316bab543b72",
@@ -628,18 +564,6 @@
       "sha256": "824b498ce7a95674a3291f50c969e9447dcdabe5dcfb55dcec2506fdd0ddc072",
       "bytes": 16780
     },
-    "sources/jwh-da03bfce.json": {
-      "sha256": "5b8b831b1d5f60f44ffc1e1ba34301356a66c40727b37c85eb3ccde1f6c12b60",
-      "bytes": 12157
-    },
-    "sources/jwh-75795525.json": {
-      "sha256": "164d16f81ad641ceeeebafb6b17abc1006ddcd0d2a2385b6121bfacae43b10c9",
-      "bytes": 6410
-    },
-    "sources/jwh-cef07a33.json": {
-      "sha256": "f326eaa186d1ccfb472ce3d3723309d76ab57611a1cbd6418954abb0fcee96ae",
-      "bytes": 6425
-    },
     "sources/jwh-eaafbcce.json": {
       "sha256": "00090ba57f012bd9820f888777d7260e941353244ca4fa7cd0dbbd9252535424",
       "bytes": 13748
@@ -649,8 +573,8 @@
       "bytes": 5299
     },
     "profiles/all.json": {
-      "sha256": "4a2acb267711a9a911450136dc399cce19a1f66df695253c3a87fd1595ece70c",
-      "bytes": 4623
+      "sha256": "59ac24a969f28e5680ad4e19b8cb37889df5f0987830dbc423c8e083fbf742f1",
+      "bytes": 3839
     },
     "profiles/stable.json": {
       "sha256": "4d3f6f0bf5c1048b51248bb985a4fe4917dcd9db79ef6dfee5f2d1738ccb6e13",
@@ -665,11 +589,11 @@
       "bytes": 96
     },
     "profiles/fast.json": {
-      "sha256": "52ba9bbf4c92561d6f4378f8fa5eb706a2ef85e1bbf69af8419f8322f9c35243",
-      "bytes": 924
+      "sha256": "2cd6c44fcf70ac5f4400cbb02e12de9a29144e5cac1734ca0e37027a1f40cc1c",
+      "bytes": 938
     },
     "profiles/index.json": {
-      "sha256": "a52f3646656cb2cba4949b74b2f8bbcffd67d4d6da41eec77a7ee5a14fb97ac1",
+      "sha256": "71214fbb5b7db7ee3c538636f0e05a79810d52ae0802229afc5ebcef559c563d",
       "bytes": 915
     },
     "hub.jar": {
@@ -681,43 +605,43 @@
       "bytes": 9785
     },
     "multi.json": {
-      "sha256": "ab27e2986083bb52e112233454ade7fb234c8928639f3c19d2ef6e548842d0c5",
-      "bytes": 5086
+      "sha256": "cb799cf31eb1f46547748a01ef055c1ec4d8505a1f198003d06be2d07305d8e6",
+      "bytes": 4302
     },
     "tree.json": {
-      "sha256": "ea6badebc43319b08963cca4a2fdeba1ec2e911ca84bff4bfdea5ccc31dbebf1",
-      "bytes": 67869
+      "sha256": "4e0b6094f9166db98e1b3d7e723ca1e06b2961ce8e9c82d7dd55018affc42a20",
+      "bytes": 62777
     },
     "home.json": {
-      "sha256": "351b319a54336e9c655e8416649d976e7b667f7b1d09b9082e6bbb465cbbd80a",
+      "sha256": "139ded20b1085686416b5cab42a669c6c3c1e5ab1c853715c78611fc4f4a91c1",
       "bytes": 8812
     },
     "tvbox.json": {
-      "sha256": "d29fe76289732006540b8b7f54bcc55a59141ff18307f0b4d2b20267b18c4a05",
+      "sha256": "cc26110ab3e4c8ca46930b1ec76196ff1a06d936253606ed6d12c8d62eac0686",
       "bytes": 82524
     },
     "tvbox.pretty.json": {
-      "sha256": "f18f7caf5bc8917c080a6bdb6586118ebd27563c7e2d77c23de68c9e1a9edcf5",
+      "sha256": "0afe76e348743f8a20b75d64ab6a2c4d29037ab578d3f3ee777a343f07c9032c",
       "bytes": 106251
     },
     "status.json": {
-      "sha256": "feab462e92062c1bb4dbf611f602801d11f0c8b7e2f73b2ba11b483aed57beb8",
-      "bytes": 28420
+      "sha256": "9b202dda36439bc69044213d24ff91e13a8ddfe1a1aeed794f2c1b918282253a",
+      "bytes": 27887
     },
     "badge.json": {
-      "sha256": "a108e5cd938313cfee9c60519737e9df5717a72560b9f3b7c6d819bf41a80e63",
+      "sha256": "f24148a921466378dd82d8470b0e536b20aafc5d53c4399ea2a93366ae776776",
       "bytes": 94
     },
     ".nojekyll": {
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "bytes": 0
     },
-    "index/fd20e6093f.json": {
-      "sha256": "d29fe76289732006540b8b7f54bcc55a59141ff18307f0b4d2b20267b18c4a05",
+    "index/052ece00bd.json": {
+      "sha256": "cc26110ab3e4c8ca46930b1ec76196ff1a06d936253606ed6d12c8d62eac0686",
       "bytes": 82524
     },
-    "history/20261222T054525Z-fd20e6093f.json": {
-      "sha256": "d29fe76289732006540b8b7f54bcc55a59141ff18307f0b4d2b20267b18c4a05",
+    "history/20261225T045154Z-052ece00bd.json": {
+      "sha256": "cc26110ab3e4c8ca46930b1ec76196ff1a06d936253606ed6d12c8d62eac0686",
       "bytes": 82524
     }
   },
@@ -726,9 +650,9 @@
       "id": "feimao",
       "name": "肥猫",
       "enabled": true,
-      "status": "healthy",
-      "sites": 40,
-      "parts": 1
+      "status": "failed",
+      "sites": 0,
+      "parts": 0
     },
     {
       "id": "laoliubei",
@@ -743,7 +667,7 @@
       "name": "王二小",
       "enabled": true,
       "status": "healthy",
-      "sites": 98,
+      "sites": 99,
       "parts": 1
     },
     {
@@ -767,8 +691,8 @@
       "name": "挺好分享多仓",
       "enabled": true,
       "status": "degraded",
-      "sites": 430,
-      "parts": 4
+      "sites": 406,
+      "parts": 3
     },
     {
       "id": "gaotian",
@@ -879,8 +803,8 @@
       "name": "小盒子多仓",
       "enabled": true,
       "status": "degraded",
-      "sites": 211,
-      "parts": 5
+      "sites": 140,
+      "parts": 3
     },
     {
       "id": "jwh-6fe13933",
@@ -903,7 +827,7 @@
       "name": "南风线路",
       "enabled": true,
       "status": "healthy",
-      "sites": 100,
+      "sites": 101,
       "parts": 1
     },
     {
@@ -911,7 +835,7 @@
       "name": "王二小备用",
       "enabled": true,
       "status": "healthy",
-      "sites": 98,
+      "sites": 99,
       "parts": 1
     },
     {
@@ -919,7 +843,7 @@
       "name": "牛二线路",
       "enabled": true,
       "status": "healthy",
-      "sites": 98,
+      "sites": 99,
       "parts": 1
     },
     {
@@ -958,9 +882,9 @@
       "id": "jwh-ae850d14",
       "name": "ray",
       "enabled": true,
-      "status": "healthy",
-      "sites": 47,
-      "parts": 1
+      "status": "failed",
+      "sites": 0,
+      "parts": 0
     },
     {
       "id": "jwh-12befabf",
@@ -1022,25 +946,25 @@
       "id": "jwh-da03bfce",
       "name": "俊佬在线",
       "enabled": true,
-      "status": "healthy",
-      "sites": 24,
-      "parts": 1
+      "status": "failed",
+      "sites": 0,
+      "parts": 0
     },
     {
       "id": "jwh-75795525",
       "name": "zhangqun1818",
       "enabled": true,
-      "status": "healthy",
-      "sites": 19,
-      "parts": 1
+      "status": "failed",
+      "sites": 0,
+      "parts": 0
     },
     {
       "id": "jwh-cef07a33",
       "name": "老张线路",
       "enabled": true,
-      "status": "healthy",
-      "sites": 19,
-      "parts": 1
+      "status": "failed",
+      "sites": 0,
+      "parts": 0
     },
     {
       "id": "jwh-eaafbcce",
